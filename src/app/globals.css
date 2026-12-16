@@ -1615,3 +1615,103 @@
   background-color: rgba(226, 31, 38, 0.15);
   color: inherit;
 }
+
+/* ===== 2026 homepage redesign (/homepage) — tokens from Figma "DN Color" ===== */
+@theme inline {
+  --color-dn-ink: #0b0b0b;
+  --color-dn-ink-2: #171615;
+  --color-dn-cream: #f3ede2;
+  --color-dn-paper: #faf7f1;
+  --color-dn-sand: #e7ddcc;
+  --color-dn-red: #ed2226;
+  --color-dn-red-deep: #b3161b;
+  --color-dn-muted-dark: #a8a399;
+  --color-dn-muted-light: #6a645b;
+  --color-dn-line: #dcd2c2;
+  --color-dn-chalk: #f6f6f1;
+  --color-dn-teal: #0ec8c5;
+  --font-dn-display: var(--font-stack-headline), 'Stack Sans Headline', sans-serif;
+  --font-dn-serif: var(--font-instrument-serif), 'Instrument Serif', serif;
+  --font-dn-mono: var(--font-geist-mono), 'Geist Mono', monospace;
+  --animate-dn-arc-pulse: dn-arc-pulse 4.2s cubic-bezier(0.45, 0, 0.25, 1) infinite both;
+  --animate-dn-twinkle: dn-twinkle 6s ease-in-out infinite;
+  --animate-dn-progress: dn-progress 6s linear forwards;
+}
+
+/* Homepage redesign: hide the page scrollbar (the page still scrolls by wheel, touch and keys). */
+html:has([data-dn-home]) {
+  scrollbar-width: none; /* Firefox, Chrome/Edge 121+ */
+}
+html:has([data-dn-home])::-webkit-scrollbar {
+  display: none; /* Safari, older Chrome/Edge */
+}
+
+/*
+  Homepage smooth scrolling is done by Lenis (homepage SmoothScroll). The site-wide
+  `scroll-behavior: smooth` would fight it, so it is switched off while Lenis runs.
+*/
+html.lenis {
+  scroll-behavior: auto;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* A dash travelling along an SVG path normalised with pathLength="1". */
+@keyframes dn-arc-pulse {
+  0% {
+    stroke-dashoffset: 0.05;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  80%,
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+
+@keyframes dn-twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Fills a line left to right: the autoplay timer on the brand panels. */
+@keyframes dn-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-dn-twinkle {
+    animation: none;
+  }
+  .animate-dn-arc-pulse {
+    animation: none;
+    opacity: 0;
+  }
+}

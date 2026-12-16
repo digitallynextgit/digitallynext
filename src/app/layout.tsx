@@ -5,6 +5,7 @@ import ClientWrapper from '@/components/layout/ClientWrapper';
 import Footer from '@/components/layout/Footer';
 import { ThemeSection } from '@/components/ui/ThemeSection.tsx';
 import { ScrollToHash } from '@/components/layout/ScrollToHash';
+import HideOnRoutes from '@/components/layout/HideOnRoutes';
 import JsonLd from '@/components/seo/JsonLd';
 import { organizationJsonLd, siteConfig } from '@/app/utils/seo';
 
@@ -97,9 +98,11 @@ export default function RootLayout({
         <JsonLd id="ld-organization" data={organizationJsonLd()} />
         <ScrollToHash delay={100} />
         <ClientWrapper>{children}</ClientWrapper>
-        <ThemeSection theme="dark">
-          <Footer />
-        </ThemeSection>
+        <HideOnRoutes>
+          <ThemeSection theme="dark">
+            <Footer />
+          </ThemeSection>
+        </HideOnRoutes>
       </body>
     </html>
   );

@@ -7,9 +7,11 @@ import NextTopLoader from 'nextjs-toploader';
 import { usePathname } from 'next/navigation';
 import { Toaster } from 'react-hot-toast';
 import { SectionThemeProvider } from '../../context/SectionThemeContext';
+import { isStandaloneChromeRoute } from '@/components/layout/HideOnRoutes';
 
 export default function ClientWrapper({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const standaloneChrome = isStandaloneChromeRoute(pathname);
   useEffect(() => {
     // Safari fix: "instant" behavior for scrollTo not supported before Safari 15.4
     // Use scrollTop assignment as fallback for older Safari
@@ -33,7 +35,7 @@ export default function ClientWrapper({ children }: { children: ReactNode }) {
         shadow="0 0 10px #your-brand-color, 0 0 5px #your-brand-color"
       />
       <Preloader />
-      <Header />
+      {!standaloneChrome && <Header />}
       <Toaster position="top-right" />
       <SectionThemeProvider>
         <main>{children}</main>
