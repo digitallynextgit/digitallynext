@@ -23,7 +23,7 @@ const ROUTE_THEMES: Record<string, RouteHeaderTheme> = {
   '/about': { linkColor: 'black', logo: 'dark' },
   '/terms-of-use': { linkColor: 'white', logo: 'white' },
   '/privacy-policy': { linkColor: 'white', logo: 'white' },
-  '/case-studies': { linkColor: 'black', logo: 'dark' },
+  '/case-studies': { linkColor: 'white', logo: 'white' },
   '/careers': { linkColor: 'black', logo: 'dark' },
   '/design-portfolio': { linkColor: 'black', logo: 'dark' },
   '/blog': { linkColor: 'black', logo: 'dark' },
