@@ -1,0 +1,79 @@
+/* A page hero: a band half the screen tall, with the title on one line at the foot of a dark,
+   drifting photo wall. It never drops below the room the header and the title need. Sizes live
+   here rather than in utility classes. */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  height: 50svh;
+  min-height: 340px;
+  flex-direction: column;
+  overflow: hidden;
+  background: #000;
+}
+
+/* Dark behind the text on the left (an even veil on a phone), clear over the wall on the right. */
+.washSide {
+  position: absolute;
+  inset: 0;
+  z-index: -10;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+@media (min-width: 1024px) {
+  .washSide {
+    background: linear-gradient(
+      90deg,
+      #000 0%,
+      rgba(0, 0, 0, 0.9) 28%,
+      rgba(0, 0, 0, 0.4) 52%,
+      rgba(0, 0, 0, 0.05) 74%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+}
+
+/* A shade under the header, and a deep fall to black at the foot where the title sits. */
+.washFoot {
+  position: absolute;
+  inset: 0;
+  z-index: -10;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.7) 0%,
+    rgba(0, 0, 0, 0) 22%,
+    rgba(0, 0, 0, 0) 38%,
+    rgba(0, 0, 0, 0.62) 70%,
+    rgba(0, 0, 0, 0.94) 100%
+  );
+}
+
+.inner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  /* Clears the floating header. */
+  padding-top: 88px;
+  padding-bottom: clamp(24px, 3.2vw, 52px);
+}
+
+@media (min-width: 640px) {
+  .inner {
+    padding-top: 112px;
+  }
+}
+
+/* One line at every width: the size follows the screen so the title always fits. */
+.title {
+  font-size: clamp(40px, 9vw, 148px);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+.accent {
+  font-size: 1.08em;
+  letter-spacing: -0.01em;
+}

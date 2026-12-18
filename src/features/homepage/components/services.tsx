@@ -1,7 +1,7 @@
-import { SERVICES } from '../constants';
+import { SERVICES } from '@/config/site';
 import { ServiceCards } from './service-cards';
-import { Container, SectionHeading } from './ui/primitives';
-import { Reveal } from './ui/reveal';
+import { Container, SectionHeading } from '@/components/site/ui/primitives';
+import { Reveal } from '@/components/site/ui/reveal';
 
 export function Services() {
   return (

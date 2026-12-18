@@ -2,10 +2,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, Instagram } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { CULTURE_COLUMNS, CULTURE_VALUES, SOCIAL_LINKS } from '../constants';
+import { SOCIAL_LINKS, CAREERS_HREF } from '@/config/site';
+import { CULTURE_COLUMNS, CULTURE_VALUES } from '../constants';
 import type { CultureCaption, CulturePhoto } from '../types';
-import { Container } from './ui/primitives';
-import { Reveal } from './ui/reveal';
+import { Container } from '@/components/site/ui/primitives';
+import { Reveal } from '@/components/site/ui/reveal';
 
 const INSTAGRAM_HREF = SOCIAL_LINKS.find((link) => link.network === 'instagram')?.href ?? '';
 
@@ -43,7 +44,7 @@ export function PeopleCulture() {
           </h2>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
             <Link
-              href="/careers"
+              href={CAREERS_HREF}
               className="group inline-flex h-[45px] items-center gap-3 rounded-full bg-dn-red pr-1.5 pl-[22px] text-[14px] font-semibold text-white transition-colors duration-300 hover:bg-dn-red-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dn-red"
             >
               Life at Digitally Next

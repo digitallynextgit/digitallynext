@@ -1,0 +1,177 @@
+/* The recognition band. The badge is a pennant, so it hangs the full height of the band: its flat
+   top meets the band's top edge and its point touches the bottom edge. The band is exactly as tall
+   as the badge, and the text is centred beside it. */
+
+.band {
+  --badge-w: 112px;
+  position: relative;
+  overflow: clip;
+  background: var(--color-dn-paper);
+  color: var(--color-dn-ink);
+}
+
+@media (min-width: 640px) {
+  .band {
+    --badge-w: 150px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .band {
+    --badge-w: clamp(170px, 14vw, 224px);
+  }
+}
+
+.row {
+  display: flex;
+  min-height: calc(var(--badge-w) * 600 / 509);
+  align-items: center;
+  gap: clamp(18px, 3.4vw, 56px);
+}
+
+/* The pennant, flush with the top and bottom of the band. */
+.badge {
+  position: relative;
+  align-self: flex-start;
+  width: var(--badge-w);
+  aspect-ratio: 509 / 600;
+  flex-shrink: 0;
+}
+
+.badgeImg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* A slow band of light across the badge, cut to the badge's own shape. */
+.sheen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+  pointer-events: none;
+}
+
+.sheen::after {
+  content: '';
+  position: absolute;
+  inset: -20% auto -20% 0;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+  transform: translateX(-160%) skewX(-12deg);
+  animation: sweep 7s cubic-bezier(0.45, 0, 0.2, 1) 1.2s infinite;
+}
+
+.row:hover .sheen::after {
+  animation-duration: 2.4s;
+  animation-delay: 0s;
+}
+
+@keyframes sweep {
+  0% {
+    transform: translateX(-160%) skewX(-12deg);
+  }
+  28%,
+  100% {
+    transform: translateX(330%) skewX(-12deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheen::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* The award and the way to it. */
+.body {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 0;
+}
+
+@media (min-width: 1024px) {
+  .body {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+}
+
+.title {
+  font-size: clamp(18px, 2.6vw, 40px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.edition {
+  font-size: 1.1em;
+  letter-spacing: -0.01em;
+  color: var(--color-dn-red);
+}
+
+.summary {
+  display: none;
+  margin-top: 10px;
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.45;
+  color: rgba(11, 11, 11, 0.6);
+}
+
+@media (min-width: 640px) {
+  .summary {
+    display: block;
+  }
+}
+
+.cta {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.ctaLabel {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .ctaLabel {
+    display: inline;
+  }
+}
+
+.ctaIcon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid rgba(11, 11, 11, 0.16);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.row:hover .ctaIcon {
+  border-color: var(--color-dn-red);
+  background: var(--color-dn-red);
+  color: #fff;
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--color-dn-red);
+  outline-offset: -2px;
+}

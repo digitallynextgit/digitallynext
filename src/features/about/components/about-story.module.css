@@ -1,0 +1,129 @@
+/* How it started. Its sizes live here rather than in utility classes. */
+
+.body {
+  margin-top: 48px;
+}
+
+@media (min-width: 1024px) {
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr);
+    gap: clamp(56px, 7vw, 120px);
+    margin-top: 32px;
+  }
+}
+
+/* ---------- The path ---------- */
+
+.path {
+  position: relative;
+}
+
+/* The line the steps hang on, and its red fill, drawn down as the page scrolls. */
+.track,
+.fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 7px;
+  width: 1px;
+}
+
+.track {
+  background: rgba(243, 237, 226, 0.12);
+}
+
+.fill {
+  background: linear-gradient(to bottom, rgba(237, 34, 38, 0.35), var(--color-dn-red));
+  transform-origin: top center;
+}
+
+.step {
+  position: relative;
+  padding: 40px 0 40px 48px;
+}
+
+@media (min-width: 1024px) {
+  .step {
+    display: flex;
+    min-height: 56svh;
+    align-items: center;
+    padding: 0 0 0 64px;
+  }
+}
+
+.dot {
+  position: absolute;
+  top: calc(40px + 0.42em);
+  left: 0;
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 237, 226, 0.35);
+  font-size: clamp(34px, 4.6vw, 72px);
+}
+
+@media (min-width: 1024px) {
+  .dot {
+    top: 50%;
+    margin-top: -7px;
+  }
+}
+
+.text {
+  font-size: clamp(34px, 4.6vw, 72px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+/* On a phone each step shows its photo under it; from 1024px the photos share the pinned frame. */
+.inlinePhoto {
+  position: relative;
+  margin-top: 24px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--color-dn-ink);
+}
+
+@media (min-width: 1024px) {
+  .inlinePhoto {
+    display: none;
+  }
+}
+
+/* ---------- The pinned frame ---------- */
+
+.aside {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .aside {
+    display: block;
+  }
+}
+
+.frame {
+  position: sticky;
+  top: 18svh;
+  width: min(100%, calc(64svh * 0.8));
+  margin-left: auto;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--color-dn-ink);
+  box-shadow: 0 50px 100px -50px rgba(237, 34, 38, 0.35);
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+}
+
+.frameShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.45), transparent 40%);
+}

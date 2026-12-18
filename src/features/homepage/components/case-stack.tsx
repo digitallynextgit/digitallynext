@@ -11,65 +11,6 @@ import type { CaseStudyRow } from '../types';
 /** How far each card in the deck sits below the one before, so the stacked edges show. */
 const STACK_STEP = 18;
 
-/**
- * Wide logos are drawn shorter than tall ones so they look about the same size (the same curve as
- * the client grid's).
- */
-const logoHeight = ({ width, height }: { width: number; height: number }) =>
-  Math.round(44 * Math.min(1.45, Math.pow(width / height / 2.6, -0.45)));
-
-/** A gallery arch holding a six-pointed star, for a client with no public logo file. */
-function ArchEmblem({ name }: { name: string }) {
-  const [first, ...rest] = name.split(' ');
-  return (
-    <span aria-hidden className="flex items-center gap-3 text-dn-cream">
-      <svg viewBox="0 0 40 48" className="h-[54px] w-auto" fill="none">
-        <path d="M3 47V20a17 17 0 0 1 34 0v27" stroke="currentColor" strokeWidth="1.6" />
-        <path d="M8 47V21a12 12 0 0 1 24 0v26" stroke="currentColor" strokeOpacity="0.35" />
-        <path d="M0 47h40" stroke="currentColor" strokeWidth="1.6" />
-        <path
-          d="m20 20.5 6.5 11.25h-13zM20 35.25l-6.5-11.25h13z"
-          stroke="#d9b46c"
-          strokeWidth="1.3"
-          strokeLinejoin="round"
-        />
-      </svg>
-      <span className="flex flex-col">
-        <span className="font-dn-serif text-[34px] leading-none">{first}</span>
-        <span className="mt-2 font-dn-mono text-[10px] leading-none tracking-[0.32em] uppercase opacity-65">
-          {rest.join(' ')}
-        </span>
-      </span>
-    </span>
-  );
-}
-
-/** The client's light logo, its emblem, or else its name as a wordmark. */
-function Logo({ cs }: { cs: CaseStudyRow }) {
-  if (cs.logo) {
-    return (
-      <Image
-        src={cs.logo.src}
-        alt={cs.client}
-        width={cs.logo.width}
-        height={cs.logo.height}
-        sizes="240px"
-        className="w-auto max-w-[230px] object-contain"
-        style={{ height: logoHeight(cs.logo) }}
-      />
-    );
-  }
-  if (cs.emblem === 'arch') {
-    return (
-      <>
-        <span className="sr-only">{cs.client}</span>
-        <ArchEmblem name={cs.client} />
-      </>
-    );
-  }
-  return <span className="font-dn-display text-[30px] font-semibold tracking-[-0.015em]">{cs.client}</span>;
-}
-
 /** Splits a figure such as "₹1,23,150" into its prefix, digits and suffix. */
 function splitFigure(value: string) {
   const match = /^(\D*)([\d,]+)(.*)$/.exec(value);
@@ -177,11 +118,10 @@ function StackCard({
               className="absolute -top-40 -left-40 -z-10 size-[460px] bg-[radial-gradient(closest-side,rgba(255,255,255,0.06),transparent)]"
             />
 
+            {/* The client's mark leads the card, with its industry. */}
             <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-              <h3 className="flex h-16 items-center">
-                <Logo cs={cs} />
-              </h3>
-              <span className="flex items-center gap-2 font-dn-mono whitespace-nowrap text-[10.5px] font-medium tracking-[0.14em] text-dn-cream/55 uppercase">
+              <h3 className="flex h-16 items-center text-dn-cream">{cs.brand}</h3>
+              <span className="flex items-center gap-2 font-dn-mono text-[11px] tracking-[0.12em] text-dn-cream/60 uppercase">
                 <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-dn-red" />
                 {cs.industry}
               </span>
@@ -284,7 +224,7 @@ export function CaseStack({ cases, className }: { cases: CaseStudyRow[]; classNa
   return (
     <ol ref={ref} className={cn('relative', className)}>
       {cases.map((cs, i) => (
-        <StackCard key={cs.client} cs={cs} index={i} total={cases.length} progress={scrollYProgress} />
+        <StackCard key={cs.href} cs={cs} index={i} total={cases.length} progress={scrollYProgress} />
       ))}
     </ol>
   );

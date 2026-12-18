@@ -5,8 +5,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import type { Service } from '../types';
-import { Reveal } from './ui/reveal';
+import type { Service } from '@/types/site';
+import { Reveal } from '@/components/site/ui/reveal';
 
 /** Fine rings behind each glass object, fading out from its centre. */
 const RINGS_STYLE: CSSProperties = {

@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { CONTACT_HREF } from '../constants';
+import { CONTACT_HREF } from '@/config/site';
 
 const ALT =
   'JioStar × Digitally Next — Empaneled Agency Partner for ICC Men’s T20 World Cup and TATA IPL. Get in touch for exclusive offers.';

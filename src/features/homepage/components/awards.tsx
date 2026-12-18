@@ -2,8 +2,8 @@ import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { ALLIANCES, AWARD } from '../constants';
-import { Container, SectionHeading } from './ui/primitives';
-import { Reveal } from './ui/reveal';
+import { Container, SectionHeading } from '@/components/site/ui/primitives';
+import { Reveal } from '@/components/site/ui/reveal';
 
 /* ---------- Award badge ---------- */
 
@@ -56,8 +56,9 @@ export function Awards() {
   return (
     // No background of its own: the page's ink shows through below the white What / Who / How sheet.
     <section
+      id="awards"
       aria-labelledby="awards-title"
-      className="relative overflow-x-clip pt-16 pb-20 text-dn-cream sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-[120px]"
+      className="relative scroll-mt-24 overflow-x-clip pt-16 pb-20 text-dn-cream sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-[120px]"
     >
       {/* Stage light behind the award. A gradient, not a blur, so scrolling stays smooth. */}
       <div

@@ -1,0 +1,111 @@
+/* The people behind the vision. Its sizes live here rather than in utility classes. */
+
+.layout {
+  display: grid;
+  gap: 40px;
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: clamp(48px, 6vw, 96px);
+  }
+}
+
+.list {
+  border-top: 1px solid rgba(11, 11, 11, 0.12);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 3vw, 44px);
+  padding: clamp(20px, 2vw, 28px) 0;
+  border-bottom: 1px solid rgba(11, 11, 11, 0.12);
+}
+
+/* The portrait: a square photograph once supplied; until then the initials on an ink square with
+   a red light that rises on hover. */
+.mark {
+  position: relative;
+  display: grid;
+  width: clamp(120px, 11.5vw, 176px);
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--color-dn-ink);
+  color: var(--color-dn-cream);
+  font-size: clamp(36px, 3.4vw, 52px);
+  letter-spacing: -0.045em;
+  box-shadow: 0 30px 60px -36px rgba(11, 11, 11, 0.6);
+}
+
+.markGlow {
+  position: absolute;
+  inset: auto -30% -55% -30%;
+  height: 90%;
+  background: radial-gradient(closest-side, rgba(237, 34, 38, 0.5), transparent);
+  opacity: 0.45;
+  transition: opacity 0.6s ease;
+}
+
+.row:hover .markGlow {
+  opacity: 1;
+}
+
+.markPhoto {
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.row:hover .markPhoto {
+  transform: scale(1.04);
+}
+
+.name {
+  font-size: clamp(30px, 3.4vw, 52px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.role {
+  margin-top: 6px;
+  font-size: clamp(20px, 1.8vw, 26px);
+  line-height: 1.2;
+  color: var(--color-dn-red);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: clamp(14px, 1.4vw, 20px);
+}
+
+.link {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid rgba(11, 11, 11, 0.16);
+  color: var(--color-dn-ink);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.link:hover {
+  border-color: var(--color-dn-red);
+  background: var(--color-dn-red);
+  color: #fff;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--color-dn-red);
+  outline-offset: 3px;
+}

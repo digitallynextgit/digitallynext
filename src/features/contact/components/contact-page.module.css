@@ -1,0 +1,17 @@
+/* Direct lines under the form: two columns on tablets, four from wide desktops, where the two
+   email addresses get the wider columns so neither is cut off. */
+.lines {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 640px) {
+  .lines {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .lines {
+    grid-template-columns: 1.3fr 1fr 1.3fr 0.8fr;
+  }
+}

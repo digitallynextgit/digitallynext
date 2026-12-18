@@ -1,7 +1,7 @@
 import { CLIENT_LOGOS } from '../constants';
 import { ClientLogoGrid } from './client-logo-grid';
-import { Container, SectionHeading } from './ui/primitives';
-import { Reveal } from './ui/reveal';
+import { Container, SectionHeading } from '@/components/site/ui/primitives';
+import { Reveal } from '@/components/site/ui/reveal';
 
 export function Clients() {
   return (

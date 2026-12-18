@@ -1,0 +1,34 @@
+/* The photo wall: each column holds its photos twice, so moving it by half its height loops
+   without a jump. Alternate columns run the other way. */
+.column {
+  animation: wall-up var(--wall-speed, 60s) linear infinite;
+  will-change: transform;
+}
+
+.columnReverse {
+  animation-name: wall-down;
+}
+
+@keyframes wall-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes wall-down {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .column {
+    animation: none;
+  }
+}

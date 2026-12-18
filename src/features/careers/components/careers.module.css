@@ -1,0 +1,228 @@
+/* The careers page's section-specific sizes. They live here rather than in utility classes. */
+
+/* ── Statement: two struck-through lines, then the answer ───────────────── */
+
+.statement {
+  font-size: clamp(38px, 7vw, 116px);
+  line-height: 1;
+  letter-spacing: -0.042em;
+}
+
+.statement > span {
+  display: block;
+}
+
+.faint {
+  color: rgba(11, 11, 11, 0.2);
+}
+
+.struck {
+  position: relative;
+  white-space: nowrap;
+}
+
+/* A red rule through the word, drawn rather than text-decoration so it sits at mid-height. */
+.struck::after {
+  content: '';
+  position: absolute;
+  top: 52%;
+  left: -0.04em;
+  right: -0.04em;
+  height: 0.07em;
+  border-radius: 999px;
+  background: var(--color-dn-red);
+  transform: rotate(-2deg);
+}
+
+.answer {
+  margin-top: 0.08em;
+  color: var(--color-dn-ink);
+}
+
+.accent {
+  font-size: 1.08em;
+  letter-spacing: -0.01em;
+}
+
+.statementLine {
+  max-width: 420px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: rgba(11, 11, 11, 0.6);
+}
+
+/* ── What it's like to work here ────────────────────────────────────────── */
+
+.pillarTitle {
+  font-size: clamp(30px, 3vw, 44px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/* ── Growth: three verbs ────────────────────────────────────────────────── */
+
+.verb {
+  font-size: clamp(56px, 7vw, 112px);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+
+.verbRest {
+  font-size: clamp(24px, 2.2vw, 34px);
+  line-height: 1.1;
+}
+
+/* ── Photo run: the team drifting by ────────────────────────────────────── */
+
+.run {
+  display: flex;
+  width: max-content;
+  gap: 14px;
+  animation: run 70s linear infinite;
+}
+
+.runPhoto {
+  position: relative;
+  width: clamp(200px, 22vw, 340px);
+  aspect-ratio: 4 / 5;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--color-dn-ink-2);
+}
+
+.runPhoto:nth-child(even) {
+  margin-top: clamp(24px, 3vw, 48px);
+}
+
+@keyframes run {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .run {
+    animation: none;
+  }
+}
+
+/* ── Who thrives: four lines, each showing a photo on hover ─────────────── */
+
+.trait {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(20px, 2.2vw, 32px) 0;
+  border-bottom: 1px solid rgba(11, 11, 11, 0.12);
+}
+
+.traitText {
+  font-size: clamp(28px, 4vw, 60px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+.traitWord {
+  font-size: 1.08em;
+  letter-spacing: -0.01em;
+  color: var(--color-dn-red);
+}
+
+/* The photo waits off to the right and fades in on hover; the words never move. */
+.traitPhoto {
+  position: relative;
+  display: none;
+  width: clamp(120px, 12vw, 180px);
+  aspect-ratio: 4 / 3;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  opacity: 0;
+  transform: rotate(-3deg) scale(0.92);
+  transition:
+    opacity 0.45s ease,
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 1024px) {
+  .traitPhoto {
+    display: block;
+  }
+
+  .trait:hover .traitPhoto {
+    opacity: 1;
+    transform: rotate(-3deg) scale(1);
+  }
+}
+
+/* ── Open roles ─────────────────────────────────────────────────────────── */
+
+.modeTitle {
+  font-size: clamp(30px, 3.2vw, 46px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.groupTitle {
+  font-size: clamp(19px, 1.5vw, 22px);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.role {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(11, 11, 11, 0.08);
+  transition: color 0.25s ease;
+}
+
+.roleTitle {
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 500;
+}
+
+.roleArrow {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  margin-left: auto;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid rgba(11, 11, 11, 0.12);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.role:hover .roleArrow,
+.role:focus-visible .roleArrow {
+  border-color: var(--color-dn-red);
+  background: var(--color-dn-red);
+  color: #fff;
+}
+
+.role:focus-visible {
+  outline: 2px solid var(--color-dn-red);
+  outline-offset: 2px;
+}
+
+.cv {
+  border-radius: 28px;
+  background: var(--color-dn-ink);
+  padding: clamp(28px, 4vw, 56px);
+  color: var(--color-dn-cream);
+}
+
+.cvTitle {
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}

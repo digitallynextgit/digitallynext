@@ -2,9 +2,9 @@
 
 import type { CSSProperties } from 'react';
 import { motion } from 'motion/react';
-import { CONTACT_HREF } from '../constants';
+import { CONTACT_HREF } from '@/config/site';
 import { HeroPlanet } from './hero-planet';
-import { PillLink } from './ui/primitives';
+import { PillLink } from '@/components/site/ui/primitives';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 

@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 
 /** Routes that render their own header and footer instead of the global site chrome. */
-export const STANDALONE_CHROME_ROUTES = ['/homepage'];
+export const STANDALONE_CHROME_ROUTES = ['/new'];
 
 export function isStandaloneChromeRoute(pathname: string | null): boolean {
   if (!pathname) return false;

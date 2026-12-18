@@ -1,12 +1,4 @@
-export type NavItem = {
-  label: string;
-  href: string;
-  external?: boolean;
-  /** A short line under the label in a dropdown panel. */
-  description?: string;
-  /** The dropdown this item opens in the header, on hover or click. */
-  menu?: 'services' | 'company';
-};
+import type { ReactNode } from 'react';
 
 export type Market = {
   country: string;
@@ -72,14 +64,6 @@ export type ClientLogo = {
   optical?: number;
 };
 
-export type Service = {
-  name: string;
-  description: string;
-  /** A transparent 3D glass object, drawn over the dark card. */
-  icon: { src: string; width: number; height: number };
-  href: string;
-};
-
 export type NextStep = {
   /** The step's letter in N-E-X-T. It must appear in the title, which is shown with it picked out. */
   letter: string;
@@ -91,8 +75,11 @@ export type NextStep = {
   icon: { src: string; width: number; height: number };
 };
 
+/** One card of the homepage case deck. Cards name the industry, never the client. */
 export type CaseStudyRow = {
   client: string;
+  /** The client's mark for the dark card, drawn by the case-studies feature. */
+  brand: ReactNode;
   industry: string;
   services: string;
   /**
@@ -103,13 +90,6 @@ export type CaseStudyRow = {
   image?: string;
   /** CSS object-position for the photo, when the subject is off-centre. */
   imagePosition?: string;
-  /** A light logo for the dark card. Without one (or an emblem), the client's name is set as a wordmark. */
-  logo?: { src: string; width: number; height: number };
-  /**
-   * Drawn in place of a logo the client has no public file for. `arch`: a gallery arch with a star,
-   * beside the name in the site's serif.
-   */
-  emblem?: 'arch';
   href: string;
 };
 

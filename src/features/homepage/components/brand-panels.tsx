@@ -7,6 +7,7 @@ import { ArrowUpRight, Plus } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { OWNED_BRANDS } from '../constants';
 import type { OwnedBrand } from '../types';
+import styles from './brand-panels.module.css';
 
 /** Autoplay step. Keep in step with `--animate-dn-progress` in globals.css. */
 const AUTO_MS = 6000;
@@ -114,14 +115,13 @@ export function BrandPanels() {
               style={brand.imagePosition ? { objectPosition: brand.imagePosition } : undefined}
               className={cn(
                 'object-cover transition-[filter,scale] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
+                styles.photo,
                 isActive ? 'scale-100 brightness-100 saturate-100' : 'scale-110 brightness-[0.42] saturate-[0.55]'
               )}
             />
             <div aria-hidden className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-black/55 to-transparent" />
-            <div
-              aria-hidden
-              className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-dn-ink via-dn-ink/70 to-transparent"
-            />
+            {/* Kept to the lower half, so the logo printed on each brand's image stays clear. */}
+            <div aria-hidden className={styles.foot} />
 
             {/* Opens the panel. Stays mounted when open, so keyboard focus is never lost. */}
             <button

@@ -1,0 +1,32 @@
+/* The client's mark in a case row: the colour logo on the paper, crossing to the white logo while
+   the case's photo is open behind the row (desktop only, where the photo opens). */
+
+.colorMark {
+  transition: opacity 0.5s ease;
+}
+
+.lightMark {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  display: none;
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity 0.5s ease;
+}
+
+@media (min-width: 1024px) {
+  .lightMark {
+    display: block;
+  }
+
+  :global(.group):hover .colorMark,
+  :global(.group):focus-visible .colorMark {
+    opacity: 0;
+  }
+
+  :global(.group):hover .lightMark,
+  :global(.group):focus-visible .lightMark {
+    opacity: 1;
+  }
+}

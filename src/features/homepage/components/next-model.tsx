@@ -6,8 +6,8 @@ import { ArrowRight, ChevronDown, Plus } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { NEXT_STEPS } from '../constants';
 import type { NextStep } from '../types';
-import { Container } from './ui/primitives';
-import { Reveal } from './ui/reveal';
+import { Container } from '@/components/site/ui/primitives';
+import { Reveal } from '@/components/site/ui/reveal';
 
 /** Fine rings behind each glass object, fading out from its centre. */
 const RINGS_STYLE: CSSProperties = {

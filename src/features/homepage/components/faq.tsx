@@ -1,16 +1,12 @@
-'use client';
-
 import Image from 'next/image';
 import Link from 'next/link';
-import { useId, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, Plus } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { CONTACT_HREF, FAQS } from '../constants';
-import { Container } from './ui/primitives';
-import { Reveal } from './ui/reveal';
-
-const EASE = [0.16, 1, 0.3, 1] as const;
+import { CONTACT_HREF } from '@/config/site';
+import { FAQS } from '../constants';
+import { FaqList } from '@/components/site/faq-list';
+import { Container } from '@/components/site/ui/primitives';
+import { Reveal } from '@/components/site/ui/reveal';
 
 /** "Still have a question?" beside the ink button the other sections use. */
 function AskUs({ className }: { className?: string }) {
@@ -31,9 +27,6 @@ function AskUs({ className }: { className?: string }) {
 }
 
 export function Faq() {
-  const [open, setOpen] = useState(0);
-  const baseId = useId();
-
   return (
     <section
       aria-labelledby="faq-title"
@@ -67,61 +60,7 @@ export function Faq() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <ul className="border-t border-dn-ink/10">
-            {FAQS.map((faq, i) => {
-              const isOpen = open === i;
-              const buttonId = `${baseId}-q-${i}`;
-              const panelId = `${baseId}-a-${i}`;
-              return (
-                <li key={faq.question} className="border-b border-dn-ink/10">
-                  <h3>
-                    <button
-                      id={buttonId}
-                      type="button"
-                      aria-expanded={isOpen}
-                      aria-controls={panelId}
-                      onClick={() => setOpen(isOpen ? -1 : i)}
-                      className="group flex w-full items-center justify-between gap-6 py-6 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dn-red lg:py-7"
-                    >
-                      <span className="font-dn-display text-[18px] leading-snug font-semibold tracking-[-0.012em] text-dn-ink sm:text-[19px] xl:text-[20px]">
-                        {faq.question}
-                      </span>
-                      {/* One plus that turns into a cross as the answer opens. */}
-                      <span
-                        aria-hidden
-                        className={cn(
-                          'grid size-11 shrink-0 place-items-center rounded-full transition-[background-color,border-color,color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]',
-                          isOpen
-                            ? 'rotate-45 bg-dn-red text-white'
-                            : 'border border-dn-ink/15 text-dn-ink group-hover:border-dn-ink group-hover:bg-dn-ink group-hover:text-white'
-                        )}
-                      >
-                        <Plus className="size-[18px]" />
-                      </span>
-                    </button>
-                  </h3>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        id={panelId}
-                        role="region"
-                        aria-labelledby={buttonId}
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.45, ease: EASE }}
-                        className="overflow-hidden"
-                      >
-                        <p className="max-w-[640px] pb-7 text-[16px] leading-relaxed text-dn-ink/60 sm:pr-24 lg:text-[17px]">
-                          {faq.answer}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </li>
-              );
-            })}
-          </ul>
+          <FaqList items={FAQS} />
 
           <AskUs className="mt-10 lg:hidden" />
         </Reveal>

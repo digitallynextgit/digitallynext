@@ -1,0 +1,22 @@
+/* The brand panels' photo framing and shade. Each brand image carries its logo on the left: on a
+   phone the open panel is narrower than the image, so it is framed from the left to keep the logo;
+   from lg up the open panel shows nearly the whole image and the closed strips take its centre. */
+
+.photo {
+  object-position: 0% 50%;
+}
+
+@media (min-width: 1024px) {
+  .photo {
+    object-position: 50% 50%;
+  }
+}
+
+/* Dark at the foot for the name and line; clear above the middle. */
+.foot {
+  position: absolute;
+  inset: auto 0 0;
+  height: 55%;
+  background: linear-gradient(to top, var(--color-dn-ink) 0%, rgba(11, 11, 11, 0.72) 42%, rgba(11, 11, 11, 0) 100%);
+  pointer-events: none;
+}

@@ -1,0 +1,191 @@
+/* Sizes for the design portfolio sections, kept here rather than in utility classes. */
+
+/* Intro: the four numbers. */
+.statValue {
+  font-size: clamp(56px, 7vw, 104px);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+
+/* Work: filter chips scroll sideways on a phone instead of stacking. */
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-inline: -20px;
+  padding: 2px 20px;
+}
+
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .chips {
+    flex-wrap: wrap;
+    overflow: visible;
+    margin-inline: 0;
+    padding: 0;
+  }
+}
+
+.chip {
+  display: inline-flex;
+  flex-shrink: 0;
+  height: 42px;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 237, 226, 0.16);
+  padding: 0 18px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(243, 237, 226, 0.7);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.chip:hover {
+  border-color: rgba(243, 237, 226, 0.45);
+  color: var(--color-dn-cream);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--color-dn-red);
+  outline-offset: 2px;
+}
+
+.chip[aria-pressed='true'] {
+  border-color: var(--color-dn-red);
+  background: var(--color-dn-red);
+  color: #fff;
+}
+
+.chipCount {
+  font-family: var(--font-dn-mono);
+  font-size: 11px;
+  opacity: 0.55;
+}
+
+/* Work: one site. The name is the link; its ::after covers the card so all of it opens the site. */
+.siteTitle {
+  font-size: clamp(24px, 2.2vw, 32px);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.stretch::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+.stretch:focus-visible {
+  outline: none;
+}
+
+.stretch:focus-visible::after {
+  border-radius: 22px;
+  outline: 2px solid var(--color-dn-red);
+  outline-offset: 6px;
+}
+
+.frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  pointer-events: none;
+  transform-origin: top left;
+}
+
+/* Tech stack. */
+.stackName {
+  font-size: clamp(28px, 3vw, 46px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+/* Process: the timeline on red. */
+.stepTitle {
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.step {
+  position: relative;
+  padding-left: 40px;
+  padding-bottom: 40px;
+}
+
+.step::before {
+  content: '';
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background: var(--color-dn-cream);
+}
+
+/* The line runs from each dot down to the next. */
+.step::after {
+  content: '';
+  position: absolute;
+  top: calc(0.55em + 13px);
+  bottom: 0;
+  left: 6px;
+  width: 1px;
+  background: rgba(243, 237, 226, 0.35);
+}
+
+.step:last-child {
+  padding-bottom: 0;
+}
+
+.step:last-child::after {
+  display: none;
+}
+
+/* The last step, the handover, ends the line in ink. */
+.step:last-child::before {
+  background: var(--color-dn-ink);
+  box-shadow: 0 0 0 4px rgba(243, 237, 226, 0.9);
+}
+
+@media (min-width: 640px) {
+  .step {
+    padding-left: 56px;
+    padding-bottom: 48px;
+  }
+}
+
+/* Teams. */
+.teamName {
+  font-size: clamp(22px, 1.9vw, 28px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.teamNote {
+  font-size: clamp(19px, 1.6vw, 24px);
+  line-height: 1.2;
+}
+
+/* Global. */
+.pillarTitle {
+  font-size: clamp(20px, 1.7vw, 24px);
+  letter-spacing: -0.015em;
+}
+
+.countriesTitle {
+  font-size: clamp(30px, 3.4vw, 48px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}

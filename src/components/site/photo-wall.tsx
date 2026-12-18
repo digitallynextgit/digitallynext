@@ -1,0 +1,56 @@
+import type { CSSProperties } from 'react';
+import Image from 'next/image';
+import { cn } from '@/lib/utils';
+import styles from './photo-wall.module.css';
+
+export type WallPhoto = { src: string; position?: string };
+
+const SPEEDS = ['72s', '92s', '80s'];
+
+/**
+ * A tilted wall of photos drifting slowly in alternating columns, for a page hero: absolutely
+ * placed, behind the content, across the screen on a phone and on the right from lg up. It is
+ * decoration only; the hero adds its own washes so the text stays readable.
+ */
+export function PhotoWall({ photos, className }: { photos: WallPhoto[]; className?: string }) {
+  // Deal the photos into columns, then repeat each column's set so one pass is taller than the wall.
+  const columns = SPEEDS.map((_, col) => {
+    const set = photos.filter((_, i) => i % SPEEDS.length === col);
+    const pass = [...set, ...set];
+    return [...pass, ...pass];
+  });
+
+  return (
+    <div
+      aria-hidden
+      className={cn(
+        'absolute top-1/2 left-1/2 -z-20 flex h-[160%] w-[150%] -translate-x-1/2 -translate-y-1/2 rotate-[-9deg] gap-3 opacity-80 sm:gap-4 lg:right-[-14%] lg:left-auto lg:w-[72%] lg:translate-x-0 lg:opacity-100',
+        className
+      )}
+    >
+      {columns.map((column, col) => (
+        <div key={col} className="min-w-0 flex-1">
+          <div
+            className={cn('flex flex-col gap-3 sm:gap-4', styles.column, col % 2 === 1 && styles.columnReverse)}
+            style={{ '--wall-speed': SPEEDS[col] } as CSSProperties}
+          >
+            {column.map((photo, i) => (
+              <div key={`${photo.src}-${i}`} className="relative aspect-[4/5] overflow-hidden rounded-[16px] bg-dn-ink">
+                <Image
+                  src={photo.src}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 24vw, 50vw"
+                  // The top of each column is in view as the hero paints, so it should not wait.
+                  loading={i < 2 ? 'eager' : 'lazy'}
+                  className="object-cover"
+                  style={photo.position ? { objectPosition: photo.position } : undefined}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}

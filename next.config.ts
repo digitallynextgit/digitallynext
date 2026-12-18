@@ -74,6 +74,12 @@ const nextConfig: NextConfig = {
     ],
   },
 
+  // The 2026 redesign moved from /homepage to /new (where every redesigned page is previewed).
+  // Exact path only: the redesign's images are still served from /public/homepage/…
+  async redirects() {
+    return [{ source: '/homepage', destination: '/new', permanent: false }];
+  },
+
   async headers() {
     return [
       {

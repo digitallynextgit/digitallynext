@@ -1,0 +1,199 @@
+/* The statement section. Its sizes live here rather than in utility classes. */
+
+/* `clip`, not `hidden`: hidden would make the section a scroll container and stop the pin. */
+.section {
+  position: relative;
+  overflow: clip;
+  background: var(--color-dn-paper);
+  color: var(--color-dn-ink);
+  /* The homepage's section padding: 80px, 96px from 640px, 120px from 1024px. */
+  padding-top: 80px;
+}
+
+@media (min-width: 640px) {
+  .section {
+    padding-top: 96px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding-top: 120px;
+  }
+}
+
+/* ---------- The pinned statement ---------- */
+
+/* The words pin a fifth of the way down the screen while the spacer under them scrolls past: that
+   is the scroll the statement plays over. When it ends, the ribbons follow straight on. */
+.stage {
+  position: sticky;
+  top: 21svh;
+}
+
+.spacer {
+  height: 80svh;
+}
+
+.copy {
+  position: relative;
+  width: 100%;
+}
+
+.statement {
+  font-size: clamp(52px, 10.6vw, 172px);
+  line-height: 0.94;
+  letter-spacing: -0.042em;
+  word-spacing: 0.06em;
+}
+
+.lineLeft {
+  display: block;
+}
+
+.lineRight {
+  display: block;
+  text-align: right;
+}
+
+.struck {
+  position: relative;
+  display: inline-block;
+}
+
+/* The red line through "market", drawn from the left. */
+.strike {
+  position: absolute;
+  top: 56%;
+  left: -0.04em;
+  right: -0.04em;
+  height: 0.07em;
+  border-radius: 999px;
+  background: var(--color-dn-red);
+  transform-origin: left center;
+}
+
+.accent {
+  display: block;
+  margin-top: 0.06em;
+  font-size: 1.04em;
+  letter-spacing: -0.02em;
+  color: var(--color-dn-red);
+}
+
+/* Each word of the answer rises out of its own mask. The padding keeps descenders inside it. */
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0 0.04em 0.12em;
+  margin: 0 -0.04em -0.12em;
+  vertical-align: bottom;
+}
+
+.rise {
+  display: inline-block;
+}
+
+.aside {
+  display: flex;
+  max-width: 320px;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 36px;
+  font-size: clamp(15px, 1.25vw, 19px);
+  line-height: 1.45;
+}
+
+@media (min-width: 1024px) {
+  .aside {
+    position: absolute;
+    right: 0;
+    bottom: 0.4em;
+    margin-top: 0;
+  }
+}
+
+.rule {
+  width: 44px;
+  height: 1px;
+  margin-top: 0.72em;
+  flex-shrink: 0;
+  background: var(--color-dn-red);
+  transform-origin: left center;
+}
+
+/* ---------- The crossing ribbons ---------- */
+
+.ribbons {
+  position: relative;
+  height: clamp(150px, 24vw, 360px);
+  margin-top: clamp(8px, 2vw, 32px);
+}
+
+.ribbon {
+  position: absolute;
+  top: 50%;
+  left: -10%;
+  width: 120%;
+  overflow: hidden;
+  padding: clamp(14px, 1.5vw, 24px) 0;
+}
+
+.ribbonInk {
+  background: var(--color-dn-ink);
+  color: var(--color-dn-cream);
+  transform: translateY(-50%) rotate(-4deg);
+}
+
+.ribbonRed {
+  background: var(--color-dn-red);
+  color: #fff;
+  transform: translateY(-50%) rotate(3.5deg);
+  box-shadow: 0 24px 60px -24px rgba(120, 8, 12, 0.6);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: band 48s linear infinite;
+  will-change: transform;
+}
+
+.trackReverse {
+  animation-direction: reverse;
+}
+
+.item {
+  padding: 0 clamp(18px, 2vw, 34px);
+  font-size: clamp(30px, 3.6vw, 58px);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.itemSerif {
+  font-size: clamp(33px, 4vw, 64px);
+  letter-spacing: -0.01em;
+}
+
+.spark {
+  width: clamp(16px, 1.6vw, 26px);
+  height: clamp(16px, 1.6vw, 26px);
+  flex-shrink: 0;
+}
+
+@keyframes band {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

@@ -1638,16 +1638,16 @@
   --animate-dn-progress: dn-progress 6s linear forwards;
 }
 
-/* Homepage redesign: hide the page scrollbar (the page still scrolls by wheel, touch and keys). */
-html:has([data-dn-home]) {
+/* 2026 redesign (/new): hide the page scrollbar (the page still scrolls by wheel, touch and keys). */
+html:has([data-dn-site]) {
   scrollbar-width: none; /* Firefox, Chrome/Edge 121+ */
 }
-html:has([data-dn-home])::-webkit-scrollbar {
+html:has([data-dn-site])::-webkit-scrollbar {
   display: none; /* Safari, older Chrome/Edge */
 }
 
 /*
-  Homepage smooth scrolling is done by Lenis (homepage SmoothScroll). The site-wide
+  Redesign smooth scrolling is done by Lenis (site SmoothScroll). The site-wide
   `scroll-behavior: smooth` would fight it, so it is switched off while Lenis runs.
 */
 html.lenis {

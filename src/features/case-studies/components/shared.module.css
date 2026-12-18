@@ -1,0 +1,245 @@
+/*
+ * Shared tokens and pieces for the case-study listing and detail pages.
+ * Matches the homepage sections with tight headlines, charcoal and warm white surfaces,
+ * and red #E21F26 and cyan #0EC8C5 accents.
+ */
+
+.root {
+  /* Same inset as the site header's logo row: px-5 / md:px-7 / lg:px-10 inside a 1600px container. */
+  --gutter-min: 1.25rem;
+  --gutter: max(var(--gutter-min), calc((100vw - 100rem) / 2 + 2.5rem));
+  --ink: #121214;
+  --ink-2: #1a1a1d;
+  --paper: #f4f1ea;
+  --page: #f6f5f0;
+  --text: #0a0a0b;
+  --muted: #545957;
+  --muted-dark: #a8a59d;
+  --soft-dark: #d9d5cc;
+  --rule: #dcd9d0;
+  --rule-dark: rgb(244 241 234 / 14%);
+  --red: #e21f26;
+  --teal: #0ec8c5;
+  --teal-deep: #06706a;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius: clamp(0.75rem, 1.2vw, 1.125rem);
+  overflow-x: clip;
+  background: var(--page);
+  color: var(--text);
+  font-family: 'Stack Sans Text', system-ui, sans-serif;
+}
+
+.dark {
+  --focus: var(--teal);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.light {
+  --focus: var(--teal-deep);
+  background: var(--page);
+  color: var(--text);
+}
+
+/* Percent resolves against the page width without the scrollbar, exactly like the header's mx-auto. */
+.gutter {
+  padding-inline: max(var(--gutter-min), calc((100% - 100rem) / 2 + 2.5rem));
+}
+
+@media (min-width: 48rem) {
+  .root {
+    --gutter-min: 1.75rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .root {
+    --gutter-min: 2.5rem;
+  }
+}
+
+.heading {
+  max-width: 20ch;
+  margin: 0;
+  font-size: clamp(2.125rem, 4.6vw, 4.5rem);
+  font-weight: 750;
+  letter-spacing: -0.06em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.dot {
+  color: var(--red);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.8rem 1.35rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--cta-bg, #e21f26);
+  color: var(--cta-text, #fff);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.btn svg {
+  flex: none;
+  transition: transform 0.45s var(--ease);
+}
+
+.btn:hover {
+  background: var(--cta-hover-bg, #bc1a20);
+}
+
+.btn:hover svg[data-dir='up'] {
+  transform: translate(0.15rem, -0.15rem);
+}
+
+.btn:hover svg[data-dir='down'] {
+  transform: translateY(0.2rem);
+}
+
+.btn:hover svg[data-dir='right'] {
+  transform: translateX(0.25rem);
+}
+
+.btn:focus-visible,
+.textLink:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 0.3rem;
+  border-block-end: 1px solid currentColor;
+  color: inherit;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.textLink svg {
+  transition: transform 0.45s var(--ease);
+}
+
+.textLink:hover {
+  color: var(--focus);
+}
+
+.textLink:hover svg[data-dir='left'] {
+  transform: translateX(-0.25rem);
+}
+
+.textLink:hover svg[data-dir='right'] {
+  transform: translateX(0.25rem);
+}
+
+/* ---------- Closing call to action ---------- */
+
+.closing {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: clamp(4rem, 9vw, 8.5rem);
+}
+
+/* Large faint red disc behind the heading: a quiet echo of the brand mark, no glow. */
+.closing::before {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: 50%;
+  inset-inline-end: calc(var(--gutter) * -1 + 4vw);
+  width: clamp(18rem, 42vw, 44rem);
+  aspect-ratio: 1;
+  border: 1px solid rgb(226 31 38 / 22%);
+  border-radius: 50%;
+  content: '';
+  transform: translateY(-50%);
+}
+
+.closing::after {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: 50%;
+  inset-inline-end: calc(var(--gutter) * -1 + 10vw);
+  width: clamp(10rem, 24vw, 26rem);
+  aspect-ratio: 1;
+  border: 1px solid rgb(14 200 197 / 18%);
+  border-radius: 50%;
+  content: '';
+  transform: translateY(-50%);
+}
+
+.closingInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(16rem, 0.8fr);
+  align-items: end;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+.closingHeading {
+  max-width: 14ch;
+  margin: 0;
+  font-size: clamp(2.5rem, 6.4vw, 6.5rem);
+  font-weight: 750;
+  letter-spacing: -0.065em;
+  line-height: 0.94;
+  text-wrap: balance;
+}
+
+.closingBody {
+  max-width: 36ch;
+  margin: 0 0 1.5rem;
+  color: var(--muted-dark);
+  font-size: clamp(1rem, 1.3vw, 1.1875rem);
+  line-height: 1.55;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 47.99rem) {
+  .closingInner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .closing::before,
+  .closing::after {
+    inset-block-start: 22%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn svg,
+  .textLink svg {
+    transition: none;
+  }
+}

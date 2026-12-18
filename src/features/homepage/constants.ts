@@ -1,44 +1,16 @@
+import { CASE_STUDIES_HREF, NEXT_MODEL_HREF } from '@/config/site';
 import type {
   Alliance,
   Award,
-  CaseStudyRow,
   ClientLogo,
   CulturePhoto,
   CultureValue,
   FaqItem,
   Market,
-  NavItem,
   NextStep,
   OwnedBrand,
-  Service,
   WwhBlock,
 } from './types';
-
-export const CONTACT = {
-  email: 'contact@digitallynext.com',
-  phone: '+91 98104 09943',
-  phoneHref: 'tel:+919810409943',
-} as const;
-
-/** The dedicated NEXT Model page is not built yet; point this at it once it exists. */
-export const NEXT_MODEL_HREF = '#next-model';
-export const CONTACT_HREF = '/contact';
-
-/** Header menu, in the order the client set. Services and Company open dropdown panels. */
-export const NAV_ITEMS: NavItem[] = [
-  { label: 'Services', href: '#services', menu: 'services' },
-  { label: 'Portfolio', href: '/design-portfolio' },
-  { label: 'Case Studies', href: '/case-studies' },
-  { label: 'Blog', href: '/blog' },
-  { label: 'Company', href: '#about', menu: 'company' },
-];
-
-/** The Company dropdown. Each line reuses copy already on the site. */
-export const COMPANY_LINKS: NavItem[] = [
-  { label: 'About', href: '#about', description: 'Global marketing partners' },
-  { label: 'Careers', href: '/careers', description: 'Life at Digitally Next' },
-  { label: 'Contact', href: CONTACT_HREF, description: 'Let’s Talk Growth' },
-];
 
 /** Reference cities show local time, not office locations (brief §02). India leads. */
 export const MARKETS: Market[] = [
@@ -134,37 +106,33 @@ export const HUB_CITY = 'New Delhi';
  */
 export const HERO_PIN_CITIES = ['New Delhi', 'London', 'Dubai', 'Tokyo'];
 
+/** Each brand's image carries its own logo, so the panels set none on top. */
 export const OWNED_BRANDS: OwnedBrand[] = [
   {
     name: 'Hard2Soft (H2S)',
     description: 'Hard water conditioning solutions.',
-    image: '/case/hard2soft.webp',
-    logo: { src: '/homepage/logos/hard2soft-white.webp', width: 226, height: 160 },
-    href: '/case-studies/hard2soft',
+    image: '/homepage/brands/hard2soft.webp',
+    href: `${CASE_STUDIES_HREF}/hard2soft`,
   },
   {
     name: 'iMET Global',
     description: 'Digital, AI and data skill development.',
-    image: '/homepage/brand-imet.webp',
+    image: '/homepage/brands/imet-global.webp',
   },
   {
     name: 'iSoCIAL',
     description: 'Digital communities and professional networks.',
-    image: '/homepage/brand-isocial-social.webp',
-    imagePosition: '75% 50%',
-    logo: { src: '/homepage/logos/isocial-white.webp', width: 314, height: 74 },
+    image: '/homepage/brands/isocial.webp',
   },
   {
-    name: 'KYG (Know Your Genes)',
+    name: 'Know Your Genes (KYG)',
     description: 'Genomics for informed health decisions.',
-    image: '/homepage/brand-kyg-kit.webp',
-    logo: { src: '/homepage/logos/kyg-white.webp', width: 388, height: 160 },
+    image: '/homepage/brands/kyg.webp',
   },
   {
     name: 'Rudione',
     description: 'Odour neutralisation for homes and industries.',
-    image: '/homepage/brand-rudione-odrkill.webp',
-    logo: { src: '/homepage/logos/rudione-white.webp', width: 490, height: 160 },
+    image: '/homepage/brands/rudione.webp',
   },
 ];
 
@@ -256,39 +224,6 @@ export const CLIENT_LOGOS: ClientLogo[] = [
   { name: 'Kan & Krishme', logo: '/home/client31.webp', width: 832, height: 600, optical: 1.3 },
 ];
 
-export const SERVICES: Service[] = [
-  {
-    name: 'Brand & Organic Growth',
-    description: 'Brand strategy, content and search visibility.',
-    icon: { src: '/home/sm2.webp', width: 200, height: 187 },
-    href: '/services/brand-strategy',
-  },
-  {
-    name: 'Paid Marketing',
-    description: 'Targeted advertising that drives leads and sales.',
-    icon: { src: '/home/sm1.webp', width: 234, height: 203 },
-    href: '/services/seo-optimization',
-  },
-  {
-    name: 'Media & PR',
-    description: 'Build visibility, reputation and credibility.',
-    icon: { src: '/home/sm4.webp', width: 217, height: 187 },
-    href: '/services/ui-ux-design',
-  },
-  {
-    name: 'Web Development',
-    description: 'Websites and e-commerce built to convert.',
-    icon: { src: '/home/moderndad3.webp', width: 1021, height: 914 },
-    href: '/services/web-development',
-  },
-  {
-    name: 'AI & Digital Solutions (AIDD)',
-    description: 'AI integration and data-led decision-making.',
-    icon: { src: '/home/moderndad2.webp', width: 990, height: 777 },
-    href: '/services/ai-enablement',
-  },
-];
-
 export const NEXT_STEPS: NextStep[] = [
   {
     letter: 'N',
@@ -320,58 +255,11 @@ export const NEXT_STEPS: NextStep[] = [
   },
 ];
 
-export const CASE_STUDIES: CaseStudyRow[] = [
-  {
-    client: 'Skelmet',
-    industry: 'Motorcycle lifestyle',
-    services: 'Brand strategy, content marketing, social media, website management, event marketing',
-    stats: [
-      { value: '₹1,23,150', label: 'Direct IBW revenue' },
-      { value: '150', label: 'Products sold' },
-    ],
-    // The brand's own India Bike Week stall photo and logo, from skelmet.in.
-    image: '/homepage/cases/skelmet-ibw-stall.webp',
-    imagePosition: 'center 62%',
-    logo: { src: '/homepage/logos/skelmet-on-dark.svg', width: 896, height: 312 },
-    href: '/case-studies',
-  },
-  {
-    client: 'Advent Global',
-    industry: 'Technology',
-    services: 'Brand strategy & GTM, digital content, web development & CRO',
-    stats: [{ value: '1', label: 'Major social platform secured as a client' }],
-    image: '/case/advent.webp',
-    logo: { src: '/home/client11.webp', width: 455, height: 103 },
-    href: '/case-studies/advent-global',
-  },
-  {
-    client: 'NeoTech Genomics',
-    industry: 'Healthcare',
-    services: 'Rebranding, digital communication, marketing setup, AI enablement',
-    stats: [{ value: '2', label: 'Markets in the project scope — India and UAE' }],
-    image: '/case/neotech.webp',
-    logo: { src: '/home/client7.webp', width: 868, height: 532 },
-    href: '/case-studies/neotech-genomics',
-  },
-  {
-    client: 'Judaica Art Gallery',
-    industry: 'Art & culture',
-    services: 'Brand strategy, artist positioning, e-commerce development, content marketing',
-    stats: [{ value: '5', label: 'Artists launched across the US and UK — launch scope' }],
-    image: '/case/c3.webp',
-    // No public logo file: an emblem is drawn instead.
-    emblem: 'arch',
-    href: '/case-studies/judaica-art-gallery',
-  },
-  {
-    client: 'Signia Hearing Aids',
-    industry: 'Healthcare',
-    services: 'Content & social campaigns, SEO & performance marketing',
-    image: '/case/signia.webp',
-    logo: { src: '/home/client6.webp', width: 384, height: 472 },
-    href: '/case-studies/signia',
-  },
-];
+/**
+ * The homepage case deck, in this order. Industry, services, figures and photo come from the
+ * case-studies feature, so the deck and /case-studies always say the same.
+ */
+export const HOME_CASE_SLUGS = ['skelmet', 'advent-global', 'neotech-genomics', 'judaica-art-gallery', 'signia'];
 
 /** People & culture mosaic (Figma "08 People & culture"): four columns, top to bottom. */
 export const CULTURE_COLUMNS: CulturePhoto[][] = [
@@ -470,38 +358,3 @@ export const FAQS: FaqItem[] = [
     answer: 'The scope can focus on a specific business need or combine services into an integrated growth plan.',
   },
 ];
-
-export const FOOTER_COLUMNS: { title: string; links: NavItem[] }[] = [
-  {
-    title: 'Explore',
-    links: [
-      { label: 'Portfolio', href: '/design-portfolio' },
-      { label: 'Services', href: '#services' },
-      { label: 'NEXT Model', href: NEXT_MODEL_HREF },
-      { label: 'Case Studies', href: '/case-studies' },
-      { label: 'Blog', href: '/blog' },
-    ],
-  },
-  {
-    title: 'Company',
-    links: [
-      { label: 'About', href: '#about' },
-      { label: 'Careers', href: '/careers' },
-      { label: 'Contact', href: CONTACT_HREF },
-    ],
-  },
-  {
-    title: 'Connect',
-    links: [
-      { label: CONTACT.email, href: `mailto:${CONTACT.email}` },
-      { label: CONTACT.phone, href: CONTACT.phoneHref },
-    ],
-  },
-];
-
-/** DN's social channels, shown as icons under the footer tagline. */
-export const SOCIAL_LINKS = [
-  { network: 'instagram', label: 'Instagram', href: 'https://instagram.com/digitallynext' },
-  { network: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/company/digitallynext/' },
-  { network: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@digitallynext' },
-] as const;

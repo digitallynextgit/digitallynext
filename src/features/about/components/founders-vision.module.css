@@ -1,0 +1,82 @@
+/* What we believe. Its sizes live here rather than in utility classes. */
+
+.grid {
+  display: grid;
+  margin-top: 48px;
+  border-top: 1px solid rgba(243, 237, 226, 0.28);
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    margin-top: 64px;
+  }
+}
+
+.item {
+  border-bottom: 1px solid rgba(243, 237, 226, 0.28);
+  transition: background-color 0.5s ease;
+}
+
+.item:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+@media (min-width: 768px) {
+  .item:nth-child(even) {
+    border-left: 1px solid rgba(243, 237, 226, 0.28);
+  }
+}
+
+.inner {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  padding: 36px 0;
+}
+
+@media (min-width: 768px) {
+  .inner {
+    padding: clamp(36px, 4vw, 56px);
+  }
+}
+
+/* The icon, on an ink disc that turns cream on hover. */
+.icon {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--color-dn-ink);
+  color: var(--color-dn-cream);
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+
+.item:hover .icon {
+  background: var(--color-dn-cream);
+  color: var(--color-dn-red);
+}
+
+.title {
+  margin-top: 28px;
+  font-size: clamp(28px, 2.7vw, 40px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.body {
+  margin-top: 14px;
+  max-width: 480px;
+  font-size: clamp(16px, 1.25vw, 18px);
+  line-height: 1.55;
+  color: rgba(243, 237, 226, 0.85);
+}

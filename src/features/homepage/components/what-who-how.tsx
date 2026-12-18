@@ -16,8 +16,8 @@ import { ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { WWH_BLOCKS } from '../constants';
 import type { WwhBlock } from '../types';
-import { Container } from './ui/primitives';
-import { Reveal } from './ui/reveal';
+import { Container } from '@/components/site/ui/primitives';
+import { Reveal } from '@/components/site/ui/reveal';
 
 /* ------------------------------------------------------------------------------------------------
  * Thread geometry: one S that strings the three photo cards together

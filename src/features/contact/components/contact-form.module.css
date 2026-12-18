@@ -1,0 +1,259 @@
+/* The enquiry form, written as a sentence on the dark section: each answer is an underlined blank
+   inside large type. Sizes live here rather than in utility classes. */
+
+.form {
+  display: grid;
+  gap: clamp(36px, 4vw, 56px);
+}
+
+.sentence {
+  font-size: clamp(26px, 3.4vw, 54px);
+  line-height: 1.55;
+  letter-spacing: -0.025em;
+  color: rgba(243, 237, 226, 0.92);
+}
+
+.sentence p + p {
+  margin-top: 0.25em;
+}
+
+.sentence .later {
+  margin-top: 0.6em;
+}
+
+/* A blank: an inline field with a single underline that turns red on focus. It grows with what is
+   typed where the browser can size fields to their content. */
+.blank {
+  display: inline-block;
+  width: 7.5em;
+  max-width: 100%;
+  margin: 0 0.12em;
+  border: 0;
+  border-bottom: 2px solid rgba(243, 237, 226, 0.2);
+  border-radius: 0;
+  background: transparent;
+  padding: 0 0.08em 0.02em;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--color-dn-cream);
+  vertical-align: baseline;
+  transition: border-color 0.25s ease;
+}
+
+.blankWide {
+  width: 11em;
+}
+
+@supports (field-sizing: content) {
+  .blank {
+    width: auto;
+    min-width: 4.5em;
+    field-sizing: content;
+  }
+}
+
+.blank::placeholder {
+  color: rgba(243, 237, 226, 0.24);
+}
+
+.blank:focus {
+  outline: none;
+  border-bottom-color: var(--color-dn-red);
+}
+
+.blankSelect {
+  width: auto;
+  appearance: none;
+  padding-right: 1.1em;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23ed2226' stroke-width='1.8' viewBox='0 0 12 12'%3E%3Cpath d='m2.5 4.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E");
+  background-position: right 0.1em center;
+  background-repeat: no-repeat;
+  background-size: 0.45em;
+  cursor: pointer;
+}
+
+.blankSelect:has(option[value='']:checked) {
+  color: rgba(243, 237, 226, 0.24);
+}
+
+.blankSelect option {
+  background: #fff;
+  color: var(--color-dn-ink);
+}
+
+.strong {
+  color: var(--color-dn-cream);
+}
+
+/* Services: chips under the sentence; chosen ones fill red. */
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 0.5em;
+}
+
+.chip {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 237, 226, 0.2);
+  background: transparent;
+  padding: 0 20px;
+  font-size: 15px;
+  letter-spacing: 0;
+  color: rgba(243, 237, 226, 0.75);
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.chip:hover {
+  border-color: rgba(243, 237, 226, 0.5);
+  color: var(--color-dn-cream);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--color-dn-red);
+  outline-offset: 2px;
+}
+
+.chip[aria-pressed='true'] {
+  border-color: var(--color-dn-red);
+  background: var(--color-dn-red);
+  color: #fff;
+}
+
+.area {
+  width: 100%;
+  min-height: 120px;
+  border: 0;
+  border-bottom: 1px solid rgba(243, 237, 226, 0.2);
+  border-radius: 0;
+  background: transparent;
+  padding: 12px 0;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.55;
+  color: var(--color-dn-cream);
+  resize: vertical;
+  transition: border-color 0.25s ease;
+}
+
+.area::placeholder {
+  color: rgba(243, 237, 226, 0.3);
+}
+
+.area:focus {
+  outline: none;
+  border-bottom-color: var(--color-dn-red);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+}
+
+.note {
+  font-size: 15px;
+  color: rgba(243, 237, 226, 0.5);
+}
+
+.submit {
+  display: inline-flex;
+  height: 64px;
+  align-items: center;
+  gap: 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-dn-red);
+  padding: 0 10px 0 32px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 18px 40px -16px rgba(237, 34, 38, 0.85);
+  transition: background-color 0.3s ease;
+}
+
+.submit:hover {
+  background: var(--color-dn-red-deep);
+}
+
+.submit:focus-visible {
+  outline: 2px solid var(--color-dn-cream);
+  outline-offset: 3px;
+}
+
+.submit:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.submitIcon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.submit:hover .submitIcon {
+  transform: rotate(45deg);
+}
+
+.error {
+  border-radius: 14px;
+  background: rgba(237, 34, 38, 0.14);
+  padding: 12px 16px;
+  font-size: 15px;
+  color: #ff8a8c;
+}
+
+/* After sending, the thanks takes the form's place. */
+.done {
+  display: grid;
+  min-height: 360px;
+  align-content: center;
+  justify-items: start;
+  gap: 20px;
+}
+
+.doneTitle {
+  font-size: clamp(48px, 7vw, 112px);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  color: var(--color-dn-cream);
+}
+
+.doneBody {
+  max-width: 480px;
+  font-size: 18px;
+  line-height: 1.55;
+  color: rgba(243, 237, 226, 0.65);
+}
+
+.again {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-dn-cream);
+  text-decoration: underline;
+  text-decoration-color: rgba(243, 237, 226, 0.3);
+  text-underline-offset: 6px;
+  cursor: pointer;
+  transition: text-decoration-color 0.25s ease;
+}
+
+.again:hover {
+  text-decoration-color: var(--color-dn-red);
+}
