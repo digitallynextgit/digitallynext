@@ -16,7 +16,8 @@ const logoScale = ({ width, height, optical = 1 }: ClientLogo) =>
  * Client logos in a borderless grid. The dividing lines are the 1px gaps between opaque cells, so
  * they come from the list's own background: a soft ink that fades out towards the edges, plus a red
  * glow that follows the pointer and lights up the lines nearest it. Moving the glow only updates two
- * CSS variables: nothing re-renders.
+ * CSS variables: nothing re-renders. A hovered cell lifts, grows a little over its neighbours and
+ * takes a darker shade; `mix-blend-multiply` keeps logos with a white box from showing it there.
  */
 export function ClientLogoGrid({ logos }: { logos: ClientLogo[] }) {
   const ref = useRef<HTMLUListElement>(null);
@@ -47,7 +48,7 @@ export function ClientLogoGrid({ logos }: { logos: ClientLogo[] }) {
       {logos.map((client) => (
         <li
           key={client.name}
-          className="group grid h-[92px] place-items-center bg-dn-paper px-3 sm:h-[124px] sm:px-6 lg:h-[136px]"
+          className="group relative z-0 grid h-[92px] place-items-center bg-dn-paper px-3 transition-[translate,scale,background-color,box-shadow,border-radius,z-index] duration-300 ease-out hover:z-10 hover:-translate-y-1.5 hover:scale-[1.08] hover:rounded-xl hover:bg-dn-sand hover:shadow-[0_28px_50px_-18px_rgba(11,11,11,0.35),0_0_0_1px_rgba(11,11,11,0.06)] motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 sm:h-[124px] sm:px-6 lg:h-[136px]"
         >
           <Image
             src={client.logo}
@@ -55,7 +56,7 @@ export function ClientLogoGrid({ logos }: { logos: ClientLogo[] }) {
             width={client.width}
             height={client.height}
             sizes="(min-width: 1024px) 180px, 120px"
-            className="w-auto max-w-full object-contain opacity-65 grayscale transition-[opacity,filter,transform] duration-500 group-hover:-translate-y-0.5 group-hover:scale-[1.06] group-hover:opacity-100 group-hover:grayscale-0"
+            className="w-auto max-w-full object-contain opacity-65 mix-blend-multiply grayscale transition-[opacity,filter] duration-500 group-hover:opacity-100 group-hover:grayscale-0"
             style={{ height: `calc(var(--logo-base) * ${logoScale(client)})` }}
           />
         </li>
