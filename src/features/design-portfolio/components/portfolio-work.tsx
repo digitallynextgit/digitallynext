@@ -9,8 +9,12 @@ import { FILTERS, SITES, WORK } from '../constants';
 import type { PortfolioFilter, PortfolioSite } from '../types';
 import styles from './design-portfolio.module.css';
 import { SitePreview } from './site-preview';
+import { WorkReel } from './work-reel';
 
-/** The work on black: filter chips, then every site as a large preview with what it achieved. */
+/**
+ * The work on black: filter chips, then the sites. From lg up they play as a pinned scroll reel
+ * (WorkReel); below that, every site is a large preview card with what it achieved.
+ */
 export function PortfolioWork() {
   const [filter, setFilter] = useState<PortfolioFilter>('all');
   const visible = filter === 'all' ? SITES : SITES.filter((site) => site.categories.includes(filter));
@@ -21,7 +25,7 @@ export function PortfolioWork() {
     <section
       id="work"
       aria-labelledby="work-title"
-      className="scroll-mt-24 bg-black py-20 text-dn-cream sm:py-24 lg:py-[120px]"
+      className="scroll-mt-24 bg-black py-20 text-dn-cream sm:py-24 lg:pt-[120px] lg:pb-0"
     >
       <Container>
         <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-16">
@@ -54,7 +58,7 @@ export function PortfolioWork() {
           {visible.length} {visible.length === 1 ? 'website' : 'websites'} shown
         </p>
 
-        <ul key={filter} className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:mt-16 lg:gap-y-20">
+        <ul key={filter} className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:hidden">
           {visible.map((site, i) => (
             <li key={site.url}>
               <Reveal y={20} delay={(i % 2) * 0.08}>
@@ -64,6 +68,8 @@ export function PortfolioWork() {
           ))}
         </ul>
       </Container>
+
+      <WorkReel key={filter} sites={visible} className="mt-16 hidden lg:block" />
     </section>
   );
 }

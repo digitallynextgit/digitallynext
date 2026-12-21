@@ -5,7 +5,7 @@ import { motion } from 'motion/react';
 import { cn } from '@/lib/utils';
 import { HERO_PIN_CITIES, HUB_CITY, MARKETS } from '../constants';
 import { GLOBE_LIMB, GLOBE_VIEWBOX, startGlobe } from '../globe/globe-renderer';
-import { formatClock, useNow } from '../hooks/use-now';
+import { formatClock, useNow } from '@/hooks/use-now';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 

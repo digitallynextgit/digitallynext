@@ -1,5 +1,5 @@
 import type { FaqItem } from '@/components/site/faq-list';
-import type { PortfolioFilter, PortfolioSite } from './types';
+import type { GlobalPillar, PortfolioFilter, PortfolioSite, StackItem, Team } from './types';
 
 /*
  * Copy and projects from the live design portfolio page (src/app/design-portfolio). Nothing here
@@ -61,7 +61,8 @@ export const FILTERS: { key: PortfolioFilter; label: string }[] = [
 ];
 
 /**
- * The sites, with the two that have their own screenshots first and any that is offline last. A site without `screenshot`
+ * The sites, with any that is offline last. Screenshots are 1280x800 captures of each live home
+ * page (mShots answers 403, so local files are the reliable source). A site without `screenshot`
  * shows a live capture from mShots; `iframe` sites (ones that allow framing, and are listed in the
  * CSP frame-src in next.config.ts) show the live page instead.
  */
@@ -99,6 +100,7 @@ export const SITES: PortfolioSite[] = [
     platform: 'Next.js',
     tags: ['Technology', 'B2B', 'Staffing'],
     categories: ['technology', 'b2b', 'nextjs'],
+    screenshot: '/portfolio/talentifix-preview.webp',
     summary:
       'A custom-coded Next.js website that brought fresh, new-generation energy to the IT staffing industry - bold UI/UX design that broke every convention in a space known for dull, corporate web presence.',
     result: 'Went live in just 4 weeks. Has been driving high organic traffic since launch.',
@@ -110,6 +112,7 @@ export const SITES: PortfolioSite[] = [
     platform: 'Next.js',
     tags: ['Healthcare', 'B2B & B2C', 'Life Sciences'],
     categories: ['healthcare', 'b2b', 'nextjs'],
+    screenshot: '/portfolio/neotech-preview.webp',
     summary:
       'A credibility-first Next.js website for a genetic testing lab serving both individual consumers and institutional clients - designed to make complex science feel clear, trustworthy, and accessible.',
     result: 'Successfully bridges a highly technical healthcare offering with everyday consumer accessibility.',
@@ -121,6 +124,7 @@ export const SITES: PortfolioSite[] = [
     platform: 'Shopify',
     tags: ['Fashion & Apparel', 'D2C', 'Luxury'],
     categories: ['fashion', 'd2c', 'shopify'],
+    screenshot: '/portfolio/khaleej-preview.webp',
     summary:
       "A high-performance Shopify store for a luxury women's fashion brand - deeply optimised product pages, seamless mobile-first experience, and a conversion-focused design built to turn browsers into buyers.",
     result:
@@ -133,6 +137,7 @@ export const SITES: PortfolioSite[] = [
     platform: 'Shopify',
     tags: ['Fashion & Apparel', 'D2C', 'Luxury'],
     categories: ['fashion', 'd2c', 'shopify'],
+    screenshot: '/portfolio/mauli-preview.webp',
     summary:
       "A refined, minimal Shopify e-commerce store for a premium cashmere women's brand - where every design decision is as intentional as the product itself, built to convert high-intent D2C shoppers.",
     result:
@@ -145,6 +150,7 @@ export const SITES: PortfolioSite[] = [
     platform: 'Next.js',
     tags: ['Technology', 'B2B', 'Enterprise'],
     categories: ['technology', 'b2b', 'nextjs'],
+    screenshot: '/portfolio/sanjivani-edge-preview.webp',
     summary:
       'A sharp, professional Next.js website for a technology edge solutions company - clean architecture, precise messaging, and a design built to convert the right enterprise visitors into qualified business conversations.',
     result:
@@ -157,6 +163,7 @@ export const SITES: PortfolioSite[] = [
     platform: 'Next.js',
     tags: ['Social Sector', 'Non-Profit'],
     categories: ['social', 'nextjs'],
+    screenshot: '/portfolio/opinova-preview.webp',
     summary:
       'A purpose-driven Next.js website for a non-profit foundation focused on community empowerment - designed with the same strategic care and creative depth we bring to every commercial website development project.',
     result:
@@ -197,12 +204,12 @@ export const STACK = {
   accent: 'stack.',
   body: 'We build professional websites on the world’s most trusted platforms, from WordPress and Shopify to custom Next.js and React.js development.',
   items: [
-    { name: 'WordPress', note: 'CMS & Themes', color: '#21759B' },
-    { name: 'Shopify', note: 'E-Commerce', color: '#96BF48' },
-    { name: 'Next.js', note: 'React Framework', color: '#0B0B0B' },
-    { name: 'React.js', note: 'UI Library', color: '#61DAFB' },
-    { name: 'Custom Code', note: 'Bespoke Development', color: '#ED2226' },
-  ],
+    { name: 'WordPress', note: 'CMS & Themes', color: '#21759B', logo: 'wordpress' },
+    { name: 'Shopify', note: 'E-Commerce', color: '#96BF48', logo: 'shopify' },
+    { name: 'Next.js', note: 'React Framework', color: '#0B0B0B', logo: 'nextjs' },
+    { name: 'React.js', note: 'UI Library', color: '#61DAFB', logo: 'react' },
+    { name: 'Custom Code', note: 'Bespoke Development', color: '#ED2226', logo: 'code' },
+  ] satisfies StackItem[],
 };
 
 export const PROCESS = {
@@ -247,52 +254,54 @@ export const TEAMS = {
   accent: 'your website.',
   body: 'Every project is a collaboration across six specialist teams.',
   items: [
-    { name: 'Brand & Strategy', note: 'Foundation of every project' },
-    { name: 'Marketing Content Management', note: 'Words that convert' },
-    { name: 'Visual Impact Management', note: 'Design that stops scrollers' },
-    { name: 'Web Essentials Management', note: 'The technical backbone' },
-    { name: 'Organic Search (SEO)', note: 'Ranking that sticks' },
-    { name: 'AI Search Readiness', note: 'Built for the ChatGPT & Perplexity era' },
-  ],
+    { key: 'brand', name: 'Brand & Strategy', note: 'Foundation of every project' },
+    { key: 'content', name: 'Marketing Content Management', note: 'Words that convert' },
+    { key: 'visual', name: 'Visual Impact Management', note: 'Design that stops scrollers' },
+    { key: 'essentials', name: 'Web Essentials Management', note: 'The technical backbone' },
+    { key: 'seo', name: 'Organic Search (SEO)', note: 'Ranking that sticks' },
+    { key: 'ai', name: 'AI Search Readiness', note: 'Built for the ChatGPT & Perplexity era' },
+  ] satisfies Team[],
 };
 
 export const GLOBAL = {
   lead: 'Built for global. Delivered with',
   accent: 'structure.',
-  body: 'We have built structured frameworks for working with international clients, from communication cadence to delivery ownership. Whether you are in New York, Toronto, Sydney, or Dubai, you get the same predictable, transparent website development experience.',
+  body: 'New York, Toronto, Sydney or Dubai: the same predictable, transparent delivery.',
   cta: 'See how we work',
-  note: 'Want to understand our full engagement frameworks? We will walk you through it on a call.',
   pillars: [
-    {
-      title: 'Dedicated Point of Contact',
-      body: 'One person owns your project. Always. No ticket systems, no confusion, no dropped balls.',
-    },
-    {
-      title: 'Your Timezone, Our Commitment',
-      body: 'All client calls scheduled during your business hours. We adapt to you, not the other way around.',
-    },
-    {
-      title: 'Structured Delivery',
-      body: 'Fixed milestones, fortnightly reports, zero surprises. You always know where your project stands.',
-    },
+    { key: 'owner', title: 'One point of contact', body: 'One owner. No tickets, no dropped balls.' },
+    { key: 'timezone', title: 'Your timezone', body: 'Every call in your business hours.' },
+    { key: 'delivery', title: 'Structured delivery', body: 'Fixed milestones. Fortnightly reports.' },
+  ] satisfies GlobalPillar[],
+  /** The cities named in the body copy; the timezone card cycles through them. */
+  clocks: [
+    { city: 'New York', timeZone: 'America/New_York' },
+    { city: 'Toronto', timeZone: 'America/Toronto' },
+    { city: 'Sydney', timeZone: 'Australia/Sydney' },
+    { city: 'Dubai', timeZone: 'Asia/Dubai' },
   ],
+  /** The example call on the timezone card: 10:00 in the client's city, shown against our time. */
+  call: { hour: 10, home: { city: 'New Delhi', timeZone: 'Asia/Kolkata', code: 'in' } },
+  /** Milestones on the delivery track: stages from the build process above. */
+  milestones: ['Structure', 'Visuals', 'Development', 'Go Live'],
   countries: {
-    lead: 'Brands we’ve served,',
-    accent: 'around the world.',
-    body: 'From Delhi to the world: where our website development and digital marketing work has made an impact.',
+    lead: 'Countries we have',
+    accent: 'served.',
+    /** Where the arcs start: home. */
+    hub: { code: 'in', name: 'New Delhi' },
+    /** West to east, so the arcs fan out in map order. */
     list: [
-      { code: 'in', name: 'India' },
       { code: 'us', name: 'United States' },
       { code: 'ca', name: 'Canada' },
+      { code: 'gb', name: 'United Kingdom' },
+      { code: 'nl', name: 'Netherlands' },
+      { code: 'de', name: 'Germany' },
+      { code: 'sa', name: 'Saudi Arabia' },
+      { code: 'bh', name: 'Bahrain' },
+      { code: 'ae', name: 'UAE' },
+      { code: 'sg', name: 'Singapore' },
       { code: 'au', name: 'Australia' },
       { code: 'nz', name: 'New Zealand' },
-      { code: 'ae', name: 'UAE' },
-      { code: 'sa', name: 'Saudi Arabia' },
-      { code: 'gb', name: 'United Kingdom' },
-      { code: 'sg', name: 'Singapore' },
-      { code: 'de', name: 'Germany' },
-      { code: 'nl', name: 'Netherlands' },
-      { code: 'bh', name: 'Bahrain' },
     ],
   },
 };

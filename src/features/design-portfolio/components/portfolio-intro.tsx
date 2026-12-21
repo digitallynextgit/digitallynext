@@ -3,6 +3,7 @@ import { ArrowLink, Container, PillLink, SectionHeading } from '@/components/sit
 import { Reveal } from '@/components/site/ui/reveal';
 import { cn } from '@/lib/utils';
 import { INTRO, STATS } from '../constants';
+import { CountUp } from './count-up';
 import styles from './design-portfolio.module.css';
 
 /** On paper: what we build and for whom, the two ways forward, then the four numbers. */
@@ -36,8 +37,7 @@ export function PortfolioIntro() {
             >
               <Reveal y={16} delay={i * 0.06}>
                 <p className={cn('font-dn-display font-semibold text-dn-ink', styles.statValue)}>
-                  {stat.value}
-                  {stat.plus && <span className="text-dn-red">+</span>}
+                  <CountUp value={Number(stat.value)} plus={stat.plus} delay={i * 0.07} />
                 </p>
                 <p className="mt-4 max-w-[220px] text-[15px] leading-snug text-dn-ink/55">{stat.label}</p>
               </Reveal>

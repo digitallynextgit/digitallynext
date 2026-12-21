@@ -3,6 +3,11 @@
 import { useEffect } from 'react';
 import Lenis from 'lenis';
 
+let instance: Lenis | null = null;
+
+/** The running Lenis instance, so a component can glide to a position (null with reduced motion). */
+export const getLenis = () => instance;
+
 /**
  * Smooth, eased wheel scrolling for the redesigned site (Lenis). It still moves the real page scroll, so
  * scroll-linked motion (the thread, the parallax) keeps working. Touch keeps the device's own
@@ -19,7 +24,11 @@ export function SmoothScroll() {
       // In-page links (#services, #clients…) glide too, stopping clear of the floating header.
       anchors: { offset: -96 },
     });
-    return () => lenis.destroy();
+    instance = lenis;
+    return () => {
+      instance = null;
+      lenis.destroy();
+    };
   }, []);
   return null;
 }

@@ -29,3 +29,18 @@ export type PortfolioSite = {
   summary: string;
   result: string;
 };
+
+/** Which mark a tech stack card shows: the platform's own logo, or a code glyph for custom work. */
+export type StackLogoKey = 'wordpress' | 'shopify' | 'nextjs' | 'react' | 'code';
+
+export type StackItem = { name: string; note: string; color: string; logo: StackLogoKey };
+
+/** A working promise in the global section; `key` picks the small visual drawn beside it. */
+export type GlobalPillar = { key: 'owner' | 'timezone' | 'delivery'; title: string; body: string };
+
+/** A specialist team; `key` names the part of the website mock it lights up. */
+export type Team = {
+  key: 'brand' | 'content' | 'visual' | 'essentials' | 'seo' | 'ai';
+  name: string;
+  note: string;
+};
