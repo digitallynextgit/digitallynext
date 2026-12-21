@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useRef, useState, type FormEvent } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { COUNTRIES, CUSTOM_SERVICE, ENTITY_TYPES, SERVICE_OPTIONS } from '../constants';
 import styles from './contact-form.module.css';
@@ -15,8 +15,9 @@ type Status =
 /**
  * The enquiry form, written as a sentence to complete: "Hi, I'm …, a … based in …". It sends the
  * live form's fields to the same endpoint (/api/contact) as form data. Name, phone and "Are you a"
- * are required and checked by the browser. Status shows in place: an error line above the button,
- * or a thank-you that replaces the form.
+ * are required and checked by the browser; a blank left empty turns its underline red once the
+ * visitor has tried to send. Status shows in place: an error line above the button, or a thank-you
+ * that replaces the form.
  */
 export function ContactForm() {
   const formRef = useRef<HTMLFormElement>(null);
@@ -147,13 +148,29 @@ export function ContactForm() {
               className={styles.chip}
               onClick={() => toggleService(service)}
             >
+              <span aria-hidden className={styles.tick}>
+                <Check strokeWidth={3} />
+              </span>
               {service}
             </button>
           ))}
           <button type="button" aria-pressed={custom} className={styles.chip} onClick={() => setCustom((on) => !on)}>
+            <span aria-hidden className={styles.tick}>
+              <Check strokeWidth={3} />
+            </span>
             Something custom
           </button>
         </div>
+
+        {custom && (
+          <textarea
+            name="customServiceNote"
+            maxLength={500}
+            aria-label="Describe your custom requirement"
+            placeholder="Tell us what you have in mind, e.g. Performance and AI combined for my brand"
+            className={cn(styles.area, styles.areaCustom)}
+          />
+        )}
 
         <p className={styles.later}>
           You can reach me on{' '}
@@ -176,25 +193,18 @@ export function ContactForm() {
           />
           .
         </p>
-      </div>
 
-      {custom && (
+        <p id={`${ids}-message`} className={styles.later}>
+          Here’s what I have in mind:
+        </p>
         <textarea
-          name="customServiceNote"
-          maxLength={500}
-          aria-label="Describe your custom requirement"
-          placeholder="Tell us what you have in mind, e.g. Performance and AI combined for my brand"
+          name="message"
+          maxLength={2000}
+          aria-labelledby={`${ids}-message`}
+          placeholder="your project, goals and timeline…"
           className={styles.area}
         />
-      )}
-
-      <textarea
-        name="message"
-        maxLength={2000}
-        aria-label="Your message"
-        placeholder="Anything else? Your goals, timeline or the challenge you’re facing."
-        className={styles.area}
-      />
+      </div>
 
       {status.state === 'error' && (
         <p role="alert" className={styles.error}>
@@ -203,7 +213,7 @@ export function ContactForm() {
       )}
 
       <div className={styles.footer}>
-        <p className={styles.note}>We typically respond within 2 business days.</p>
+        <p className={styles.note}>Only your name, who you are and a phone number are required.</p>
         <button type="submit" disabled={sending} className={styles.submit}>
           {sending ? 'Sending…' : 'Send message'}
           <span className={styles.submitIcon}>

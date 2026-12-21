@@ -7,7 +7,7 @@
 }
 
 .sentence {
-  font-size: clamp(26px, 3.4vw, 54px);
+  font-size: clamp(26px, 2.9vw, 46px);
   line-height: 1.55;
   letter-spacing: -0.025em;
   color: rgba(243, 237, 226, 0.92);
@@ -76,6 +76,17 @@
   color: rgba(243, 237, 226, 0.24);
 }
 
+/* A required blank left empty, once the visitor has tried to send: red underline and red hint.
+   Colour only, so the select keeps its chevron. Kept after the placeholder rules so it wins. */
+.blank:user-invalid {
+  border-bottom-color: var(--color-dn-red);
+}
+
+.blank:user-invalid::placeholder,
+.blankSelect:has(option[value='']:checked):user-invalid {
+  color: rgba(237, 34, 38, 0.7);
+}
+
 .blankSelect option {
   background: #fff;
   color: var(--color-dn-ink);
@@ -95,15 +106,16 @@
 
 .chip {
   display: inline-flex;
-  min-height: 46px;
+  min-height: 50px;
   align-items: center;
+  gap: 10px;
   border-radius: 999px;
   border: 1px solid rgba(243, 237, 226, 0.2);
-  background: transparent;
-  padding: 0 20px;
-  font-size: 15px;
+  background: rgba(243, 237, 226, 0.03);
+  padding: 0 20px 0 12px;
+  font-size: clamp(15px, 1.05vw, 17px);
   letter-spacing: 0;
-  color: rgba(243, 237, 226, 0.75);
+  color: rgba(243, 237, 226, 0.8);
   cursor: pointer;
   transition:
     background-color 0.25s ease,
@@ -127,28 +139,68 @@
   color: #fff;
 }
 
+/* The tick sits in every chip, so choosing one changes colour only and the label never moves. */
+.tick {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 237, 226, 0.25);
+  color: transparent;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.tick svg {
+  width: 13px;
+  height: 13px;
+}
+
+.chip[aria-pressed='true'] .tick {
+  border-color: #fff;
+  background: #fff;
+  color: var(--color-dn-red);
+}
+
+/* The message: large type under the sentence, growing with what is typed. */
 .area {
+  display: block;
   width: 100%;
-  min-height: 120px;
+  min-height: calc(2 * 1.5em + 16px);
+  margin-top: 0.35em;
   border: 0;
-  border-bottom: 1px solid rgba(243, 237, 226, 0.2);
+  border-bottom: 2px solid rgba(243, 237, 226, 0.2);
   border-radius: 0;
   background: transparent;
-  padding: 12px 0;
-  font-size: clamp(17px, 1.4vw, 20px);
-  line-height: 1.55;
+  padding: 6px 0 10px;
+  font-family: inherit;
+  font-size: clamp(19px, 1.5vw, 24px);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
   color: var(--color-dn-cream);
-  resize: vertical;
+  resize: none;
+  field-sizing: content;
   transition: border-color 0.25s ease;
 }
 
 .area::placeholder {
-  color: rgba(243, 237, 226, 0.3);
+  color: rgba(243, 237, 226, 0.26);
 }
 
 .area:focus {
   outline: none;
   border-bottom-color: var(--color-dn-red);
+}
+
+/* The custom ask, under the chips while "Something custom" is on. */
+.areaCustom {
+  margin-top: 18px;
+  font-size: clamp(17px, 1.25vw, 20px);
 }
 
 .footer {
@@ -160,7 +212,9 @@
 }
 
 .note {
+  max-width: 340px;
   font-size: 15px;
+  line-height: 1.5;
   color: rgba(243, 237, 226, 0.5);
 }
 
