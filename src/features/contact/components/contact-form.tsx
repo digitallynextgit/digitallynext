@@ -1,9 +1,10 @@
 'use client';
 
-import { useId, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { COUNTRIES, CUSTOM_SERVICE, ENTITY_TYPES, SERVICE_OPTIONS } from '../constants';
+import { COUNTRIES, CUSTOM_SERVICE, ENTITY_TYPES, SERVICE_BY_SLUG, SERVICE_OPTIONS } from '../constants';
+import { BlankSelect } from './blank-select';
 import styles from './contact-form.module.css';
 
 type Status =
@@ -25,6 +26,14 @@ export function ContactForm() {
   const [status, setStatus] = useState<Status>({ state: 'idle' });
   const [services, setServices] = useState<string[]>([]);
   const [custom, setCustom] = useState(false);
+
+  // Arriving from a service page's "Book a Call" (`?service=<slug>`), that service starts ticked.
+  // Read once on mount rather than through useSearchParams, which would need a Suspense boundary.
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get('service');
+    const name = slug ? SERVICE_BY_SLUG[slug] : undefined;
+    if (name) setServices([name]);
+  }, []);
 
   const toggleService = (service: string) =>
     setServices((current) =>
@@ -103,20 +112,13 @@ export function ContactForm() {
             className={cn(styles.blank, styles.blankWide)}
           />
           , a{' '}
-          <select
+          <BlankSelect
             name="entityType"
+            label="Are you a (required)"
+            placeholder="choose one"
+            options={ENTITY_TYPES}
             required
-            defaultValue=""
-            aria-label="Are you a (required)"
-            className={cn(styles.blank, styles.blankSelect)}
-          >
-            <option value="" disabled>
-              choose one
-            </option>
-            {ENTITY_TYPES.map((type) => (
-              <option key={type}>{type}</option>
-            ))}
-          </select>{' '}
+          />{' '}
           based in{' '}
           <input
             name="city"
@@ -126,14 +128,7 @@ export function ContactForm() {
             placeholder="city"
             className={styles.blank}
           />
-          ,{' '}
-          <select name="country" defaultValue="" aria-label="Country" className={cn(styles.blank, styles.blankSelect)}>
-            <option value="">country</option>
-            {COUNTRIES.map((country) => (
-              <option key={country}>{country}</option>
-            ))}
-          </select>
-          .
+          , <BlankSelect name="country" label="Country" placeholder="country" options={COUNTRIES} />.
         </p>
 
         <p id={`${ids}-services`}>

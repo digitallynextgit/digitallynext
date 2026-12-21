@@ -53,6 +53,11 @@ export const ENTITY_TYPES = [
 
 /** The site's five service lines, plus a free-text custom ask. */
 export const SERVICE_OPTIONS = SERVICES.map((service) => service.name);
+
+/** A service's name by its page slug, for `/contact?service=<slug>` links from the service pages. */
+export const SERVICE_BY_SLUG: Record<string, string> = Object.fromEntries(
+  SERVICES.map((service) => [service.slug, service.name])
+);
 export const CUSTOM_SERVICE = 'Custom Services';
 
 export const COUNTRIES = [
