@@ -93,7 +93,7 @@ export function SiteHeader() {
       item.menu === 'company'
         ? COMPANY_LINKS.some((link) => isHere(link.href))
         : item.menu === 'services'
-          ? SERVICES.some((service) => isHere(service.href))
+          ? isHere(item.href) || SERVICES.some((service) => isHere(service.href))
           : isHere(item.href)
     )?.label ?? null;
 

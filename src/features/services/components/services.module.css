@@ -1,0 +1,123 @@
+/* Service pages: the pieces utility classes can't say cleanly. */
+
+/* ---------- Words that rise out of a mask (hero, answers) ---------- */
+
+/* Each word rises out of its own mask. The padding keeps descenders and the serif's italic
+   overhang inside it; the negative margin gives that space back to the line. */
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0 0.06em 0.14em;
+  margin: 0 -0.06em -0.14em;
+  vertical-align: bottom;
+}
+
+.rise {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* ---------- A problem struck through, word by word ---------- */
+
+.struck {
+  position: relative;
+  display: inline-block;
+}
+
+/* The red line through one word. It reaches over the space to the next word, so the words' lines
+   read as one stroke drawn left to right, wrapping with the text. */
+.strike {
+  position: absolute;
+  top: 54%;
+  left: -0.05em;
+  right: -0.3em;
+  height: 0.075em;
+  border-radius: 999px;
+  background: var(--color-dn-red);
+  transform-origin: left center;
+}
+
+.strikeLast {
+  right: -0.05em;
+}
+
+/* ---------- Outlined index numerals ---------- */
+
+.outline {
+  color: transparent;
+  -webkit-text-stroke: 1px currentColor;
+}
+
+/* ---------- Stacked service cards ---------- */
+
+.stackCard {
+  transform-origin: 50% 0;
+}
+
+/* ---------- A slow pulse that runs along a workflow ---------- */
+
+.flow {
+  animation: flow 3.6s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+@keyframes flow {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+/* The recording light on the media hero. */
+.rec {
+  animation: rec 1.6s steps(2, jump-none) infinite;
+}
+
+@keyframes rec {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* A playhead crossing the timeline under the media hero's photo. */
+.playhead {
+  animation: playhead 9s linear infinite;
+}
+
+@keyframes playhead {
+  from {
+    left: 0%;
+  }
+  to {
+    left: 100%;
+  }
+}
+
+/* The glass object bobbing on the hero. */
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-10px) rotate(-2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow,
+  .rec,
+  .playhead,
+  .float {
+    animation: none;
+  }
+}

@@ -10,7 +10,16 @@ export type NavItem = {
   menu?: 'services' | 'company';
 };
 
+/** The five service lines, as their page slugs under /services. */
+export type ServiceSlug =
+  | 'brand-organic-growth'
+  | 'paid-marketing'
+  | 'media-pr'
+  | 'web-development'
+  | 'ai-digital-solutions';
+
 export type Service = {
+  slug: ServiceSlug;
   name: string;
   description: string;
   /** A transparent 3D glass object, drawn over the dark card. */

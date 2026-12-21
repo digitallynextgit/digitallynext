@@ -1,4 +1,4 @@
-import type { NavItem, Service } from '@/types/site';
+import type { NavItem, Service, ServiceSlug } from '@/types/site';
 
 /**
  * The 2026 redesign is previewed under `/new` (`/new`, `/new/blog`, later `/new/about`…) while the
@@ -25,8 +25,20 @@ export const CASE_STUDIES_HREF = sitePath('/case-studies');
 export const ABOUT_HREF = sitePath('/about');
 export const CAREERS_HREF = sitePath('/careers');
 
+/** The services overview; each service has its own page under it (`serviceHref`). */
+export const SERVICES_HREF = sitePath('/services');
+
+/** A service's own page: `serviceHref('paid-marketing')`. */
+export function serviceHref(slug: ServiceSlug): string {
+  return sitePath(`/services/${slug}`);
+}
+
+/** The contact page with this service already ticked in the enquiry form. */
+export function bookCallHref(slug: ServiceSlug): string {
+  return `${CONTACT_HREF}?service=${slug}`;
+}
+
 /** Homepage sections that the header and footer link to. */
-export const SERVICES_HREF = sitePath('/#services');
 /** The dedicated NEXT Model page is not built yet; point this at it once it exists. */
 export const NEXT_MODEL_HREF = sitePath('/#next-model');
 
@@ -56,37 +68,42 @@ export const COMPANY_LINKS: NavItem[] = [
   { label: 'Contact', href: CONTACT_HREF, description: 'Let’s Talk Growth' },
 ];
 
-/** The five service lines: the homepage Services section and the header's Services panel. */
+/** The five service lines: the homepage Services section, the header's Services panel and /services. */
 export const SERVICES: Service[] = [
   {
+    slug: 'brand-organic-growth',
     name: 'Brand & Organic Growth',
     description: 'Brand strategy, content and search visibility.',
     icon: { src: '/home/sm2.webp', width: 200, height: 187 },
-    href: '/services/brand-strategy',
+    href: serviceHref('brand-organic-growth'),
   },
   {
+    slug: 'paid-marketing',
     name: 'Paid Marketing',
     description: 'Targeted advertising that drives leads and sales.',
     icon: { src: '/home/sm1.webp', width: 234, height: 203 },
-    href: '/services/seo-optimization',
+    href: serviceHref('paid-marketing'),
   },
   {
+    slug: 'media-pr',
     name: 'Media & PR',
     description: 'Build visibility, reputation and credibility.',
     icon: { src: '/home/sm4.webp', width: 217, height: 187 },
-    href: '/services/ui-ux-design',
+    href: serviceHref('media-pr'),
   },
   {
+    slug: 'web-development',
     name: 'Web Development',
     description: 'Websites and e-commerce built to convert.',
     icon: { src: '/home/moderndad3.webp', width: 1021, height: 914 },
-    href: '/services/web-development',
+    href: serviceHref('web-development'),
   },
   {
+    slug: 'ai-digital-solutions',
     name: 'AI & Digital Solutions (AIDD)',
     description: 'AI integration and data-led decision-making.',
     icon: { src: '/home/moderndad2.webp', width: 990, height: 777 },
-    href: '/services/ai-enablement',
+    href: serviceHref('ai-digital-solutions'),
   },
 ];
 

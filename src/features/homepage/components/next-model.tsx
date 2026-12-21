@@ -209,6 +209,8 @@ export function NextModel() {
     <section
       id="next-model"
       aria-labelledby="next-title"
+      // The floating Book a Call pill turns ink over this red.
+      data-on-red
       className="relative isolate flex scroll-mt-24 items-center overflow-hidden bg-dn-red py-20 text-dn-cream sm:py-24 lg:min-h-svh lg:pt-24 lg:pb-20"
     >
       {/* Depth: deep red pooling in two corners and a warm sheen at the top. */}
