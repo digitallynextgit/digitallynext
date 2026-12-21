@@ -1,18 +1,18 @@
 import type { ReactNode } from 'react';
 import { ArrowUpRight, Clock } from 'lucide-react';
 import { PageHero } from '@/components/site/page-hero';
-import { Container, SectionHeading } from '@/components/site/ui/primitives';
+import { Container } from '@/components/site/ui/primitives';
 import { Reveal } from '@/components/site/ui/reveal';
 import { cn } from '@/lib/utils';
 import { CONTACT } from '@/config/site';
-import { ASIDE, CAREERS_EMAIL, CONTACT_HERO, HERO_WALL, INTRO, LINKEDIN_HREF } from '../constants';
+import { ASIDE, CAREERS_EMAIL, CONTACT_HERO, HERO_WALL, LINKEDIN_HREF } from '../constants';
 import { ContactForm } from './contact-form';
 import styles from './contact-page.module.css';
 
 /**
- * The 2026 contact page: the hero, then on dark the invitation, the enquiry written as a sentence
- * to complete, and beside it (below it on a phone) the closing line and DN's direct lines. The page is itself the call to action, so it
- * has no closing CTA section.
+ * The 2026 contact page: the hero, then on white the enquiry written as a sentence to complete,
+ * across the full width. At the section's foot, DN's direct lines as one bar: four cells in a row on desktop, two on a tablet, stacked on a phone.
+ * The page is itself the call to action, so it has no closing CTA section.
  */
 export function ContactPage() {
   return (
@@ -21,70 +21,62 @@ export function ContactPage() {
 
       <section
         aria-labelledby="enquiry-title"
-        className="relative isolate overflow-hidden bg-dn-ink-2 py-20 text-dn-cream sm:py-24 lg:py-[120px]"
+        className="relative isolate overflow-hidden bg-white py-20 text-dn-ink sm:py-24 lg:py-[120px]"
       >
-        {/* A red light at the top right and a deep one at the foot, as on the closing sections. */}
+        {/* A faint red light at the top right. */}
         <div
           aria-hidden
-          className="absolute -top-56 -right-40 -z-10 h-[680px] w-[900px] bg-[radial-gradient(closest-side,rgba(237,34,38,0.2),transparent)]"
-        />
-        <div
-          aria-hidden
-          className="absolute -bottom-72 -left-40 -z-10 h-[680px] w-[900px] bg-[radial-gradient(closest-side,rgba(120,8,12,0.45),transparent)]"
+          className="absolute -top-56 -right-40 -z-10 h-[680px] w-[900px] bg-[radial-gradient(closest-side,rgba(237,34,38,0.06),transparent)]"
         />
 
         <Container>
-          <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-16">
-            <SectionHeading
-              id="enquiry-title"
-              lead={INTRO.lead}
-              accent={INTRO.accent}
-              tone="dark"
-              className="lg:col-span-7"
-            />
-            <p className="max-w-[440px] text-[17px] leading-relaxed text-dn-cream/60 lg:col-span-5">{INTRO.body}</p>
+          {/* The sentence opens the section, so its heading is for screen readers only. */}
+          <h2 id="enquiry-title" className="sr-only">
+            Send us an enquiry
+          </h2>
+          <Reveal>
+            <ContactForm />
           </Reveal>
 
-          <div className="mt-14 grid gap-16 lg:mt-20 lg:grid-cols-12 lg:gap-12 xl:gap-20">
-            <Reveal delay={0.08} className="lg:col-span-8">
-              <ContactForm />
-            </Reveal>
-
-            <Reveal delay={0.14} className={cn('lg:col-span-4', styles.aside)}>
-              <blockquote className={cn('font-dn-serif text-dn-cream/85 italic', styles.quote)}>
-                {ASIDE.quote} <span className="text-dn-red">{ASIDE.quoteClose}</span>
-              </blockquote>
-
-              <p className="mt-12 text-[15px] text-dn-cream/50">{ASIDE.linesTitle}</p>
-              <ul className="mt-4 border-t border-dn-cream/15">
-                <DirectLine label="Email" href={`mailto:${CONTACT.email}`}>
-                  {CONTACT.email}
-                </DirectLine>
-                <DirectLine label="Phone" href={CONTACT.phoneHref}>
-                  {CONTACT.phone}
-                </DirectLine>
-                <DirectLine label="Careers" href={`mailto:${CAREERS_EMAIL}`}>
-                  {CAREERS_EMAIL}
-                </DirectLine>
-                {LINKEDIN_HREF && (
-                  <DirectLine label="LinkedIn" href={LINKEDIN_HREF} external>
-                    Digitally Next
-                  </DirectLine>
-                )}
-              </ul>
-
-              <p className="mt-8 flex items-center gap-3 text-[15px] text-dn-cream/55">
+          <Reveal delay={0.08} className="mt-20 lg:mt-28">
+            <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
+              <p id="direct-lines" className="text-[15px] text-dn-ink/55">
+                {ASIDE.linesTitle}
+              </p>
+              <p className="flex items-center gap-3 text-[15px] text-dn-ink/60">
                 <Clock className="size-4 shrink-0 text-dn-red" aria-hidden />
                 {ASIDE.reply}
               </p>
-            </Reveal>
-          </div>
+            </div>
+
+            {/* The cells sit 1px apart on a grey ground, which draws the lines between them. */}
+            <ul
+              aria-labelledby="direct-lines"
+              className="mt-4 grid gap-px overflow-hidden rounded-[20px] border border-dn-ink/10 bg-dn-ink/10 sm:grid-cols-2 lg:grid-cols-4"
+            >
+              <DirectLine label="Email" href={`mailto:${CONTACT.email}`}>
+                {CONTACT.email}
+              </DirectLine>
+              <DirectLine label="Phone" href={CONTACT.phoneHref}>
+                {CONTACT.phone}
+              </DirectLine>
+              <DirectLine label="Careers" href={`mailto:${CAREERS_EMAIL}`}>
+                {CAREERS_EMAIL}
+              </DirectLine>
+              {LINKEDIN_HREF && (
+                <DirectLine label="LinkedIn" href={LINKEDIN_HREF} external>
+                  Digitally Next
+                </DirectLine>
+              )}
+            </ul>
+          </Reveal>
         </Container>
       </section>
     </>
   );
 }
 
+/** One cell of the bar: what it is and the arrow on top, the address or number under it. */
 function DirectLine({
   label,
   href,
@@ -97,25 +89,25 @@ function DirectLine({
   children: ReactNode;
 }) {
   return (
-    <li className="border-b border-dn-cream/15">
+    <li className="bg-white">
       <a
         href={href}
         {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-        className="group flex items-center gap-4 py-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dn-red"
+        className="group flex h-full flex-col justify-between gap-5 p-6 transition-colors duration-300 hover:bg-dn-paper focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-dn-red sm:gap-8 sm:p-7"
       >
-        <span className="min-w-0 flex-1">
-          <span className="block text-[13px] text-dn-cream/45">{label}</span>
-          <span
-            className={cn(
-              'mt-1 block truncate font-medium text-dn-cream/90 transition-colors duration-300 group-hover:text-dn-cream',
-              styles.lineValue
-            )}
-          >
-            {children}
+        <span className="flex items-center justify-between gap-4">
+          <span className="text-[13px] text-dn-ink/50">{label}</span>
+          <span className="grid size-10 shrink-0 place-items-center rounded-full border border-dn-ink/15 text-dn-ink/60 transition-colors duration-300 group-hover:border-dn-red group-hover:bg-dn-red group-hover:text-white">
+            <ArrowUpRight className="size-4" aria-hidden />
           </span>
         </span>
-        <span className="grid size-10 shrink-0 place-items-center rounded-full border border-dn-cream/15 text-dn-cream/60 transition-colors duration-300 group-hover:border-dn-red group-hover:bg-dn-red group-hover:text-white">
-          <ArrowUpRight className="size-4" aria-hidden />
+        <span
+          className={cn(
+            'block truncate font-medium text-dn-ink/90 transition-colors duration-300 group-hover:text-dn-ink',
+            styles.lineValue
+          )}
+        >
+          {children}
         </span>
         {external && <span className="sr-only">(opens in a new tab)</span>}
       </a>

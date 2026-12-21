@@ -23,16 +23,8 @@ export const HERO_WALL = [
   '/careers/c10.webp',
 ].map((src) => ({ src }));
 
-export const INTRO = {
-  lead: 'Tell us about',
-  accent: 'your brand.',
-  body: 'Your challenge, and what you’re building. If your inquiry aligns with our capabilities, we’ll set up a structured discovery call.',
-};
-
-/** Beside the form: the live contact page's closing line, the direct lines and when we reply. */
+/** Under the form: the direct lines and when we reply. */
 export const ASIDE = {
-  quote: 'We work best with teams that value structure, clarity, and long-term thinking.',
-  quoteClose: 'Let’s build something that lasts.',
   linesTitle: 'Or reach us directly',
   reply: 'We typically respond within 2 business days.',
 };
