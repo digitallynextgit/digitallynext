@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { ServiceYourAsk } from '@/data/services';
-import LiquidEther from '@/app/contact/LiquidEther';
+import LiquidEther from '@/app/new/contact/LiquidEther';
 import { useSectionTheme } from '@/context/SectionThemeContext';
 
 type Props = {

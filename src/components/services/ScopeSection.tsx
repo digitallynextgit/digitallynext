@@ -6,7 +6,7 @@ import { useRef, useState, useEffect, useId } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useSectionTheme } from '@/context/SectionThemeContext';
 import type { ServiceSection, ServiceTheme } from '@/data/services';
-import ContactFormClient from '@/app/contact/ContactFormClient';
+import ContactFormClient from '@/app/new/contact/ContactFormClient';
 
 type Props = {
   section: Extract<ServiceSection, { type: 'scope' }>;
