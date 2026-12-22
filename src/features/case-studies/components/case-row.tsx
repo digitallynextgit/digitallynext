@@ -16,7 +16,16 @@ const ON_PHOTO = 'transition-colors duration-500 lg:group-hover:text-dn-cream lg
  * under a dark wash and the text turns cream — it never moves. Below the desktop layout the photo
  * sits on top of the row instead.
  */
-export function CaseRow({ item, headingLevel: Heading = 'h3' }: { item: CaseSummary; headingLevel?: 'h2' | 'h3' }) {
+export function CaseRow({
+  item,
+  headingLevel: Heading = 'h3',
+  eager = false,
+}: {
+  item: CaseSummary;
+  headingLevel?: 'h2' | 'h3';
+  /** The first row: on a phone its photo is in view as the page paints, so it should not wait. */
+  eager?: boolean;
+}) {
   const stat = item.stats[0];
   const position = item.imagePosition ? { objectPosition: item.imagePosition } : undefined;
 
@@ -47,6 +56,7 @@ export function CaseRow({ item, headingLevel: Heading = 'h3' }: { item: CaseSumm
             alt={item.alt}
             fill
             sizes="(min-width: 640px) 92vw, calc(100vw - 40px)"
+            loading={eager ? 'eager' : 'lazy'}
             className="object-cover"
             style={position}
           />
@@ -83,7 +93,7 @@ export function CaseRow({ item, headingLevel: Heading = 'h3' }: { item: CaseSumm
           <p
             className={cn(
               ON_PHOTO,
-              'mt-3 hidden max-w-[260px] text-[13.5px] leading-relaxed text-dn-ink/55 lg:block lg:group-hover:text-dn-cream/65'
+              'mt-3 hidden max-w-[260px] text-[13.5px] leading-relaxed text-dn-ink/60 lg:block lg:group-hover:text-dn-cream/65'
             )}
           >
             {item.services}
@@ -100,7 +110,7 @@ export function CaseRow({ item, headingLevel: Heading = 'h3' }: { item: CaseSumm
           <span className="text-dn-red">.</span>
         </Heading>
 
-        <p className="text-[14px] leading-relaxed text-dn-ink/55 lg:hidden">{item.services}</p>
+        <p className="text-[14px] leading-relaxed text-dn-ink/60 lg:hidden">{item.services}</p>
 
         <div className="lg:col-span-2">
           {stat && (

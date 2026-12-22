@@ -27,10 +27,10 @@ export function CaseStudiesPage() {
             All case studies
           </h2>
           <ul className="border-t border-dn-ink/10">
-            {cases.map((item) => (
+            {cases.map((item, i) => (
               <li key={item.slug} className="border-b border-dn-ink/10">
                 <Reveal y={20}>
-                  <CaseRow item={item} />
+                  <CaseRow item={item} eager={i === 0} />
                 </Reveal>
               </li>
             ))}

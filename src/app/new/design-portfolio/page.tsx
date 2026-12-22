@@ -5,7 +5,7 @@ import { DesignPortfolioPage } from '@/features/design-portfolio';
 
 const TITLE = 'Design Portfolio | Digitally Next';
 const DESCRIPTION =
-  'Website design and development portfolio from Digitally Next - WordPress, Shopify, and Next.js projects delivered for brands across India, the USA, Canada, Australia, and the Middle East.';
+  'Website design and development work by Digitally Next: WordPress, Shopify and Next.js sites for brands in India, the USA, Canada, Australia and the Middle East.';
 
 // Redesign preview: keep it out of search until it replaces /design-portfolio.
 export const metadata: Metadata = {

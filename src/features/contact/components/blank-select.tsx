@@ -119,7 +119,6 @@ export function BlankSelect({
         aria-expanded={open}
         aria-controls={open ? `${id}-list` : undefined}
         aria-labelledby={`${id}-label ${id}-value`}
-        aria-required={required || undefined}
         aria-invalid={invalid || undefined}
         data-empty={value ? undefined : ''}
         className={cn(styles.blank, styles.blankSelect)}

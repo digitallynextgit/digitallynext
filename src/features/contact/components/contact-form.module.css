@@ -54,7 +54,7 @@
 }
 
 .blank::placeholder {
-  color: rgba(11, 11, 11, 0.26);
+  color: rgba(11, 11, 11, 0.46);
 }
 
 .blank:focus {
@@ -79,7 +79,7 @@
 }
 
 .blankSelect[data-empty] {
-  color: rgba(11, 11, 11, 0.26);
+  color: rgba(11, 11, 11, 0.46);
 }
 
 .blankSelect:focus-visible {
@@ -301,7 +301,7 @@
 }
 
 .area::placeholder {
-  color: rgba(11, 11, 11, 0.3);
+  color: rgba(11, 11, 11, 0.5);
 }
 
 .area:focus {
@@ -327,7 +327,7 @@
   max-width: 340px;
   font-size: 15px;
   line-height: 1.5;
-  color: rgba(11, 11, 11, 0.55);
+  color: rgba(11, 11, 11, 0.6);
 }
 
 .submit {

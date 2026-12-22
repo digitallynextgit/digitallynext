@@ -51,7 +51,7 @@ function FeaturedStory({ post }: { post: BlogPostSummary }) {
       </div>
 
       <div className="flex flex-col p-7 sm:p-10 xl:p-12">
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-dn-mono text-[11px] tracking-[0.08em] text-dn-cream/45 uppercase sm:text-xs">
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-dn-mono text-[11px] tracking-[0.08em] text-dn-cream/55 uppercase sm:text-xs">
           <span className="flex items-center gap-2 text-dn-red">
             <span aria-hidden className="size-1.5 rounded-full bg-dn-red shadow-[0_0_12px_rgba(237,34,38,0.9)]" />
             Featured
@@ -78,7 +78,7 @@ function FeaturedStory({ post }: { post: BlogPostSummary }) {
         )}
 
         <div className="mt-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-4 pt-10">
-          {byline && <span className="text-sm text-dn-cream/45">{byline}</span>}
+          {byline && <span className="text-sm text-dn-cream/55">{byline}</span>}
           <span className="inline-flex h-[52px] items-center gap-4 rounded-full bg-dn-cream pr-[6px] pl-6 text-[15px] font-medium text-dn-ink">
             Read the story
             <span className="grid size-10 place-items-center rounded-full bg-dn-red text-white transition-transform duration-300 group-hover:rotate-45">

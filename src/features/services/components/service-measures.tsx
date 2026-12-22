@@ -18,9 +18,13 @@ const TICKS = 25;
 /** Where each dial's needle comes to rest, as a share of the sweep. Decoration, not a reading. */
 const REST = [0.56, 0.7, 0.84];
 
+// Rounded to 2 places: the server and the browser can differ in the last digit of sin/cos,
+// which React reports as a hydration mismatch.
+const round = (n: number) => Math.round(n * 100) / 100;
+
 const point = (share: number, radius: number) => {
   const angle = Math.PI * (1 - share);
-  return [CX + radius * Math.cos(angle), CY - radius * Math.sin(angle)] as const;
+  return [round(CX + radius * Math.cos(angle)), round(CY - radius * Math.sin(angle))] as const;
 };
 
 /**

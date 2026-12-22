@@ -35,7 +35,7 @@ export function PostCard({ post, priority }: { post: BlogPostSummary; priority?:
       </div>
 
       <div className="flex flex-1 flex-col p-6">
-        <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-dn-mono text-[11px] tracking-[0.06em] text-dn-ink/45 uppercase">
+        <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-dn-mono text-[11px] tracking-[0.06em] text-dn-ink/60 uppercase">
           {topic && <span className="text-dn-red">{topic}</span>}
           {topic && post.dateLabel && <span aria-hidden className="size-[3px] rounded-full bg-current opacity-60" />}
           {post.dateLabel && <time dateTime={post.publishedAt ?? undefined}>{post.dateLabel}</time>}
@@ -48,7 +48,7 @@ export function PostCard({ post, priority }: { post: BlogPostSummary; priority?:
         {post.excerpt && <p className="mt-3 line-clamp-3 text-[15px] leading-relaxed text-dn-ink/60">{post.excerpt}</p>}
 
         <div className="mt-auto flex items-center justify-between gap-4 pt-6">
-          <span className="truncate text-[13px] text-dn-ink/45">
+          <span className="truncate text-[13px] text-dn-ink/60">
             {post.author ?? (post.readTime ? `${post.readTime} min read` : '')}
           </span>
           <span className="inline-flex shrink-0 items-center gap-2.5 text-[14px] font-medium text-dn-ink">

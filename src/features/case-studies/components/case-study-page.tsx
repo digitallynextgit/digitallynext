@@ -14,7 +14,7 @@ import type { CaseStudy } from '../types';
 import { CaseBrand } from './case-brand';
 import { CaseRow } from './case-row';
 
-const INK_LABEL = 'font-dn-mono text-[11px] tracking-[0.1em] text-dn-ink/50 uppercase';
+const INK_LABEL = 'font-dn-mono text-[11px] tracking-[0.1em] text-dn-ink/60 uppercase';
 /** The story's row titles: the section heading, a step smaller. */
 const ROW_TITLE = 'text-[clamp(36px,4.4vw,60px)]';
 const ROW_BODY =

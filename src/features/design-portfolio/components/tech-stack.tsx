@@ -48,7 +48,7 @@ export function TechStack() {
                   >
                     {item.name}
                   </p>
-                  <p className="mt-1 text-[15px] text-dn-ink/55 sm:mt-3">{item.note}</p>
+                  <p className="mt-1 text-[15px] text-dn-ink/60 sm:mt-3">{item.note}</p>
                 </div>
                 <span
                   aria-hidden

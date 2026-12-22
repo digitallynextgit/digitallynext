@@ -48,7 +48,7 @@ export function OpenRoles({ modes }: { modes: OpenRolesByMode[] }) {
                           {copy.title}
                           <span className="text-dn-red">.</span>
                         </h3>
-                        <p className="mt-3 text-[16px] leading-relaxed text-dn-ink/55">{copy.body}</p>
+                        <p className="mt-3 text-[16px] leading-relaxed text-dn-ink/60">{copy.body}</p>
                         <p className="mt-5 font-dn-serif text-[22px] text-dn-red italic">
                           {m.count} open {m.count === 1 ? 'role' : 'roles'}
                         </p>
@@ -66,7 +66,7 @@ export function OpenRoles({ modes }: { modes: OpenRolesByMode[] }) {
                               {group.title}
                             </span>
                             {group.code !== group.title && (
-                              <span className="font-dn-mono text-[11px] tracking-[0.12em] text-dn-ink/45 uppercase">
+                              <span className="font-dn-mono text-[11px] tracking-[0.12em] text-dn-ink/60 uppercase">
                                 {group.code}
                               </span>
                             )}
@@ -78,7 +78,7 @@ export function OpenRoles({ modes }: { modes: OpenRolesByMode[] }) {
                                   <span className="min-w-0">
                                     <span className={cn('block', styles.roleTitle)}>{role.title}</span>
                                     {role.department && (
-                                      <span className="mt-0.5 block text-[13px] text-dn-ink/45">{role.department}</span>
+                                      <span className="mt-0.5 block text-[13px] text-dn-ink/60">{role.department}</span>
                                     )}
                                   </span>
                                   <span className={styles.roleArrow}>

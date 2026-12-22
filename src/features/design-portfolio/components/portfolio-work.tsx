@@ -97,7 +97,7 @@ function SiteCard({ site }: { site: PortfolioSite }) {
         </h3>
         <span className="shrink-0 text-[14px] font-medium text-dn-red">{site.platform}</span>
       </div>
-      <p className="mt-2 text-[14px] text-dn-cream/45">{site.tags.join(' · ')}</p>
+      <p className="mt-2 text-[14px] text-dn-cream/55">{site.tags.join(' · ')}</p>
 
       <p className="mt-5 text-[16px] leading-relaxed text-dn-cream/60">{site.summary}</p>
       <p className="mt-4 flex gap-3 text-[15px] leading-relaxed text-dn-cream/85">

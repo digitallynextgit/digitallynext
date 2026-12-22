@@ -39,7 +39,7 @@ export function PortfolioIntro() {
                 <p className={cn('font-dn-display font-semibold text-dn-ink', styles.statValue)}>
                   <CountUp value={Number(stat.value)} plus={stat.plus} delay={i * 0.07} />
                 </p>
-                <p className="mt-4 max-w-[220px] text-[15px] leading-snug text-dn-ink/55">{stat.label}</p>
+                <p className="mt-4 max-w-[220px] text-[15px] leading-snug text-dn-ink/60">{stat.label}</p>
               </Reveal>
             </li>
           ))}

@@ -104,7 +104,7 @@ export function ServiceHero({ service, total }: { service: ServiceEntry; total: 
             <span className="text-dn-ink" aria-current="page">
               {service.name}
             </span>
-            <span aria-hidden className="ml-auto hidden text-dn-ink/35 sm:inline">
+            <span aria-hidden className="ml-auto hidden text-dn-ink/60 sm:inline">
               {pad(service.index + 1)} / {pad(total)}
             </span>
           </nav>

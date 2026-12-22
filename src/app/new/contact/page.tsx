@@ -5,7 +5,7 @@ import { ContactPage } from '@/features/contact';
 
 const TITLE = 'Contact Us | Digitally Next';
 const DESCRIPTION =
-  "We work best with teams that value structure, clarity, and long-term thinking. Let's build something that lasts.";
+  'Tell Digitally Next about your brand and goals. Send an enquiry, email contact@digitallynext.com or call +91 98104 09943. We reply within 2 business days.';
 
 // Redesign preview: keep it out of search until it goes live at /contact.
 export const metadata: Metadata = {

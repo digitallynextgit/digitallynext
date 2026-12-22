@@ -81,7 +81,7 @@ export function PortfolioTeams() {
                           className={cn(
                             'block font-dn-display font-semibold transition-colors duration-300',
                             styles.teamName,
-                            on ? 'text-dn-ink' : 'text-dn-ink/40'
+                            on ? 'text-dn-ink' : 'text-dn-ink/50'
                           )}
                         >
                           {t.name}

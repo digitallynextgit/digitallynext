@@ -17,7 +17,7 @@ export function PhotoWall({ photos, className }: { photos: WallPhoto[]; classNam
   const columns = SPEEDS.map((_, col) => {
     const set = photos.filter((_, i) => i % SPEEDS.length === col);
     const pass = [...set, ...set];
-    return [...pass, ...pass];
+    return { photos: [...pass, ...pass], size: set.length };
   });
 
   return (
@@ -28,7 +28,7 @@ export function PhotoWall({ photos, className }: { photos: WallPhoto[]; classNam
         className
       )}
     >
-      {columns.map((column, col) => (
+      {columns.map(({ photos: column, size }, col) => (
         <div key={col} className="min-w-0 flex-1">
           <div
             className={cn('flex flex-col gap-3 sm:gap-4', styles.column, col % 2 === 1 && styles.columnReverse)}
@@ -41,8 +41,9 @@ export function PhotoWall({ photos, className }: { photos: WallPhoto[]; classNam
                   alt=""
                   fill
                   sizes="(min-width: 1024px) 24vw, 50vw"
-                  // The top of each column is in view as the hero paints, so it should not wait.
-                  loading={i < 2 ? 'eager' : 'lazy'}
+                  // The first three photos of each column are in view as the hero paints (reversed
+                  // columns start half way down, on a repeat of them), so none of their copies wait.
+                  loading={i % size < 3 ? 'eager' : 'lazy'}
                   className="object-cover"
                   style={photo.position ? { objectPosition: photo.position } : undefined}
                 />

@@ -40,7 +40,7 @@ export function ContactPage() {
 
           <Reveal delay={0.08} className="mt-20 lg:mt-28">
             <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
-              <p id="direct-lines" className="text-[15px] text-dn-ink/55">
+              <p id="direct-lines" className="text-[15px] text-dn-ink/60">
                 {ASIDE.linesTitle}
               </p>
               <p className="flex items-center gap-3 text-[15px] text-dn-ink/60">
@@ -96,7 +96,7 @@ function DirectLine({
         className="group flex h-full flex-col justify-between gap-5 p-6 transition-colors duration-300 hover:bg-dn-paper focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-dn-red sm:gap-8 sm:p-7"
       >
         <span className="flex items-center justify-between gap-4">
-          <span className="text-[13px] text-dn-ink/50">{label}</span>
+          <span className="text-[13px] text-dn-ink/60">{label}</span>
           <span className="grid size-10 shrink-0 place-items-center rounded-full border border-dn-ink/15 text-dn-ink/60 transition-colors duration-300 group-hover:border-dn-red group-hover:bg-dn-red group-hover:text-white">
             <ArrowUpRight className="size-4" aria-hidden />
           </span>
