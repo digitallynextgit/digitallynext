@@ -321,8 +321,17 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
         </button>
       </div>
 
-      <nav aria-label="Mobile" className="mt-10 flex-1 overflow-y-auto">
-        <ul className="divide-y divide-dn-cream/10">
+      {/*
+        Scrolls on its own when the open list is taller than the screen: no scrollbar over the
+        arrows, the page's smooth scrolling kept out (data-lenis-prevent), and the foot fades so
+        the rows below the fold show there is more.
+      */}
+      <nav
+        aria-label="Mobile"
+        data-lenis-prevent
+        className="mt-10 min-h-0 flex-1 overflow-y-auto overscroll-contain [mask-image:linear-gradient(to_bottom,black_calc(100%-40px),transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        <ul className="divide-y divide-dn-cream/10 pb-8">
           {NAV_ITEMS.map((item, i) => {
             const key = item.menu;
             return (
