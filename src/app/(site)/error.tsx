@@ -5,7 +5,7 @@ import { Container, PAGE_TOP } from '@/components/site/ui/primitives';
 import { cn } from '@/lib/utils';
 
 /** A redesigned page failed to load: keep the site's header and footer, and offer a retry. */
-export default function NewSiteError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
+export default function SiteError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
     console.error(error);
   }, [error]);

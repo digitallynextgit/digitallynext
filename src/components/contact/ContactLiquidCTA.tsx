@@ -1,4 +1,4 @@
-import LiquidEther from '@/app/contact/LiquidEther';
+import LiquidEther from '@/app/new/contact/LiquidEther';
 
 export default function ContactLiquidCTA() {
   return (

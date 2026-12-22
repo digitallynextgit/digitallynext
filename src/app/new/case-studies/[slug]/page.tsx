@@ -1,36 +1,52 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
 import JsonLd from '@/components/seo/JsonLd';
-import {
-  CaseStudyPage,
-  caseStudyJsonLd,
-  caseStudyMetadata,
-  getCaseStudy,
-  getCaseStudySlugs,
-} from '@/features/case-studies';
+import { notFound } from 'next/navigation';
+import CaseStudyDetailPage from '@/components/case-studies/CaseStudyDetailPage';
+import { getCaseStudyBySlug } from '@/data/casestudy';
+import { buildMetadata, caseStudyJsonLd } from '@/app/utils/seo';
 
-type Props = { params: Promise<{ slug: string }> };
-
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return getCaseStudySlugs().map((slug) => ({ slug }));
+interface Props {
+  params: Promise<{ slug: string }>;
 }
 
-// Redesign preview: keep it out of search until it replaces /case-studies/<slug>.
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const caseStudy = getCaseStudy((await params).slug);
-  if (!caseStudy) return {};
-  return { ...caseStudyMetadata(caseStudy), robots: { index: false, follow: true } };
+  const { slug } = await params;
+  const cs = getCaseStudyBySlug(slug);
+
+  if (!cs) {
+    return { title: 'Case Study Not Found | Digitally Next' };
+  }
+
+  // The old design, kept under /new for reference: out of search.
+  return {
+    ...buildMetadata({
+      title: cs.metaTitle,
+      description: cs.metaDescription,
+      path: `/case-studies/${slug}`,
+    }),
+    robots: { index: false, follow: true },
+  };
 }
 
-export default async function NewCaseStudyRoute({ params }: Props) {
-  const caseStudy = getCaseStudy((await params).slug);
-  if (!caseStudy) notFound();
+export default async function CaseStudyPage({ params }: Props) {
+  const { slug } = await params;
+  const cs = getCaseStudyBySlug(slug);
+
+  if (!cs) {
+    notFound();
+  }
+
   return (
     <>
-      <JsonLd id="ld-case-study" data={caseStudyJsonLd(caseStudy)} />
-      <CaseStudyPage caseStudy={caseStudy} />
+      <JsonLd
+        id={`ld-case-study-${slug}`}
+        data={caseStudyJsonLd({
+          title: cs.metaTitle,
+          description: cs.metaDescription,
+          path: `/case-studies/${slug}`,
+        })}
+      />
+      <CaseStudyDetailPage caseStudy={cs} />
     </>
   );
 }

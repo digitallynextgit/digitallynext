@@ -74,10 +74,17 @@ const nextConfig: NextConfig = {
     ],
   },
 
-  // The 2026 redesign moved from /homepage to /new (where every redesigned page is previewed).
-  // Exact path only: the redesign's images are still served from /public/homepage/…
   async redirects() {
-    return [{ source: '/homepage', destination: '/new', permanent: false }];
+    return [
+      // An early preview address of the redesign. Exact path only: its images are still served
+      // from /public/homepage/…
+      { source: '/homepage', destination: '/', permanent: false },
+      // Service pages retired by the 2026 redesign, sent to the page that now covers them.
+      { source: '/services/brand-strategy', destination: '/services/brand-organic-growth', permanent: true },
+      { source: '/services/seo-optimization', destination: '/services/brand-organic-growth', permanent: true },
+      { source: '/services/ui-ux-design', destination: '/services/web-development', permanent: true },
+      { source: '/services/ai-enablement', destination: '/services/ai-digital-solutions', permanent: true },
+    ];
   },
 
   async headers() {
@@ -86,6 +93,11 @@ const nextConfig: NextConfig = {
         // Apply security headers to all routes
         source: '/(.*)',
         headers: securityHeaders,
+      },
+      {
+        // The old design, kept under /new for reference: out of search whatever a page says.
+        source: '/new/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }],
       },
     ];
   },

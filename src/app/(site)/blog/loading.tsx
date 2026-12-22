@@ -2,7 +2,7 @@ import { Container, PAGE_TOP } from '@/components/site/ui/primitives';
 import { cn } from '@/lib/utils';
 
 /** Shown while the posts load: the page's own shape, so nothing jumps when they arrive. */
-export default function NewBlogLoading() {
+export default function BlogLoading() {
   return (
     <div aria-busy="true" aria-label="Loading articles">
       <section className={cn('bg-black pb-16 sm:pb-20 lg:pb-24', PAGE_TOP)}>

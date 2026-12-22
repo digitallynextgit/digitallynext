@@ -5,7 +5,7 @@ export { getAllCaseStudies, getCaseStudy, getCaseStudySlugs, getNextCaseStudy, g
 export { caseStudiesListingJsonLd, caseStudiesListingMetadata, caseStudyJsonLd, caseStudyMetadata } from './seo';
 export { CaseStudiesIndex } from './components/CaseStudiesIndex';
 export { CaseStudyArticle } from './components/CaseStudyArticle';
-// 2026 redesign (previewed under /new/case-studies).
+// 2026 redesign (/case-studies).
 export { CaseStudiesPage } from './components/case-studies-page';
 export { CaseStudyPage } from './components/case-study-page';
 export { CaseBrand } from './components/case-brand';

@@ -1,11 +1,10 @@
 import type { NavItem, Service, ServiceSlug } from '@/types/site';
 
 /**
- * The 2026 redesign is previewed under `/new` (`/new`, `/new/blog`, later `/new/about`…) while the
- * live site keeps its routes. When every page is signed off and moved to its regular route, set
- * this to '' and the header, footer and in-page links point at the regular routes again.
+ * Where the 2026 redesign lives. It was previewed under '/new'; it now has the regular routes
+ * ('/', '/blog'…), and the old pages it replaced moved to /new. Kept so links go through one place.
  */
-export const SITE_BASE = '/new';
+export const SITE_BASE = '';
 
 /**
  * A link to a page of the redesigned site: `sitePath('/')`, `sitePath('/blog')`,

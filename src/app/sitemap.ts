@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { siteConfig } from '@/app/utils/seo';
-import { services } from '@/data/services';
-import { caseStudies } from '@/data/casestudy';
+import { getServiceSlugs } from '@/features/services';
+import { getCaseStudySlugs } from '@/features/case-studies';
 import {
   CAREERS_MODES,
   getCareerDepartmentHref,
@@ -31,6 +31,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const staticRoutes: Entry[] = [
     { path: '/', priority: 1.0, changeFrequency: 'weekly' },
+    { path: '/about', priority: 0.7, changeFrequency: 'monthly' },
+    { path: '/services', priority: 0.9, changeFrequency: 'monthly' },
     { path: '/case-studies', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/blog', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/careers', priority: 0.7, changeFrequency: 'weekly' },
@@ -40,14 +42,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/terms-of-use', priority: 0.3, changeFrequency: 'yearly' },
   ];
 
-  const serviceRoutes: Entry[] = services.map((s) => ({
-    path: `/services/${s.slug}`,
+  const serviceRoutes: Entry[] = getServiceSlugs().map((slug) => ({
+    path: `/services/${slug}`,
     priority: 0.8,
     changeFrequency: 'monthly',
   }));
 
-  const caseRoutes: Entry[] = caseStudies.map((c) => ({
-    path: `/case-studies/${c.slug}`,
+  const caseRoutes: Entry[] = getCaseStudySlugs().map((slug) => ({
+    path: `/case-studies/${slug}`,
     priority: 0.7,
     changeFrequency: 'monthly',
   }));

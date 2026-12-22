@@ -7,16 +7,12 @@ const TITLE = 'About Us | Digitally Next';
 const DESCRIPTION =
   'Digitally Next is a global marketing and business-building group. We help ambitious businesses build brands, enter markets, create demand and drive measurable growth.';
 
-// Redesign preview: keep it out of search until it goes live at /about.
-export const metadata: Metadata = {
-  ...buildMetadata({ title: TITLE, description: DESCRIPTION, path: '/new/about' }),
-  robots: { index: false, follow: true },
-};
+export const metadata: Metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: '/about' });
 
-export default function NewAboutRoute() {
+export default function AboutRoute() {
   return (
     <>
-      <JsonLd id="ld-about" data={webPageJsonLd({ title: TITLE, description: DESCRIPTION, path: '/new/about' })} />
+      <JsonLd id="ld-about" data={webPageJsonLd({ title: TITLE, description: DESCRIPTION, path: '/about' })} />
       <AboutPage />
     </>
   );

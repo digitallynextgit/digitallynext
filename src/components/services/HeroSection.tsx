@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { ServiceHeroSection, ServiceTheme } from '@/data/services';
-import ContactFormClient from '@/app/contact/ContactFormClient';
+import ContactFormClient from '@/app/new/contact/ContactFormClient';
 
 type Props = {
   hero: ServiceHeroSection;

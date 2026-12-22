@@ -1,23 +1,31 @@
-import type { Metadata } from 'next';
 import JsonLd from '@/components/seo/JsonLd';
-import { buildMetadata } from '@/app/utils/seo';
-import { HomePage, homepageFaqJsonLd } from '@/features/homepage';
+import { buildMetadata, webPageJsonLd } from '@/app/utils/seo';
+import HomePageClient from './HomePageClient';
 
-const base = buildMetadata({
-  title: 'Digitally Next | Global Marketing Partners',
-  description:
-    'Solving problems of the emerging world. Digitally Next is a global marketing partner for brand strategy, paid marketing, media & PR, web development and AI-led growth.',
-  path: '/new',
-});
+// The old design, kept under /new for reference: out of search.
+export const metadata = {
+  ...buildMetadata({
+    title: 'Digitally Next | Growth-Driven Global Digital Marketing Agency',
+    description:
+      'Partner with Digitally Next for strategy, branding, performance marketing, content, web development, and AI-driven decisions. We transform brands digitally.',
+    path: '/',
+  }),
+  robots: { index: false, follow: true },
+};
 
-// Redesign preview: keep it out of search until it replaces "/".
-export const metadata: Metadata = { ...base, robots: { index: false, follow: true } };
-
-export default function NewHomeRoute() {
+export default function HomePage() {
   return (
     <>
-      <JsonLd id="ld-homepage-faq" data={homepageFaqJsonLd()} />
-      <HomePage />
+      <JsonLd
+        id="ld-home"
+        data={webPageJsonLd({
+          title: 'Digitally Next | Growth-Driven Global Digital Marketing Agency',
+          description:
+            'Partner with Digitally Next for strategy, branding, performance marketing, content, web development, and AI-driven decisions.',
+          path: '/',
+        })}
+      />
+      <HomePageClient />
     </>
   );
 }

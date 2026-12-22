@@ -1,6 +1,6 @@
 /**
- * The article pages have not been redesigned yet, so posts open on the live /blog/<slug> page.
- * When /new/blog/[slug] exists, return `sitePath(`/blog/${slug}`)` from '@/config/site' instead.
+ * The article pages have not been redesigned yet, so posts open on the old-design /blog/<slug>
+ * page. When the redesign gets its own post page, move it to src/app/(site)/blog/[slug].
  */
 export function postHref(slug: string): string {
   return `/blog/${slug}`;

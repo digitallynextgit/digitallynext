@@ -3,9 +3,9 @@ import { absoluteUrl, buildMetadata, webPageJsonLd } from '@/app/utils/seo';
 import { SERVICES_MASTER } from './constants';
 import type { ServiceEntry } from './lib';
 
-/** Path of a service page on the preview site. */
-const pagePath = (slug: string) => `/new/services/${slug}`;
-export const SERVICES_PATH = '/new/services';
+/** Path of a service page. */
+const pagePath = (slug: string) => `/services/${slug}`;
+export const SERVICES_PATH = '/services';
 
 export function servicesMetadata(): Metadata {
   return buildMetadata({ ...SERVICES_MASTER.meta, path: SERVICES_PATH });

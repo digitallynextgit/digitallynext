@@ -1,30 +1,52 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
 import JsonLd from '@/components/seo/JsonLd';
-import { getService, getServiceSlugs, ServicePage, serviceJsonLd, serviceMetadata } from '@/features/services';
+import { notFound } from 'next/navigation';
+import ServiceDetailPage from '@/components/services/ServiceDetailPage';
+import { getServiceBySlug } from '@/data/services';
+import { buildMetadata, webPageJsonLd } from '@/app/utils/seo';
 
-type Props = { params: Promise<{ slug: string }> };
-
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return getServiceSlugs().map((slug) => ({ slug }));
+interface Props {
+  params: Promise<{ slug: string }>;
 }
 
-// Redesign preview: keep it out of search until it replaces /services/<slug>.
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const service = getService((await params).slug);
-  if (!service) return {};
-  return { ...serviceMetadata(service), robots: { index: false, follow: true } };
+  const { slug } = await params;
+  const service = getServiceBySlug(slug);
+
+  if (!service) {
+    return { title: 'Service Not Found | Digitally Next' };
+  }
+
+  // The old design, kept under /new for reference: out of search.
+  return {
+    ...buildMetadata({
+      title: service.metaTitle,
+      description: service.metaDescription,
+      path: `/services/${slug}`,
+    }),
+    robots: { index: false, follow: true },
+  };
 }
 
-export default async function NewServiceRoute({ params }: Props) {
-  const service = getService((await params).slug);
-  if (!service) notFound();
+export default async function ServicePage({ params }: Props) {
+  const { slug } = await params;
+  const service = getServiceBySlug(slug);
+
+  if (!service) {
+    notFound();
+  }
+
   return (
     <>
-      <JsonLd id="ld-service" data={serviceJsonLd(service)} />
-      <ServicePage service={service} />
+      <JsonLd
+        id={`ld-service-${slug}`}
+        data={webPageJsonLd({
+          title: service.metaTitle,
+          description: service.metaDescription,
+          path: `/services/${slug}`,
+        })}
+      />
+      <ServiceDetailPage service={service} />
     </>
   );
 }

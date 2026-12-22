@@ -73,9 +73,9 @@ function ContactLink({ href, icon, children }: { href: string; icon: ReactNode; 
   return (
     <a
       href={href}
-      className="group inline-flex items-center gap-4 rounded-full text-[18px] font-medium text-dn-cream/85 transition-colors duration-300 hover:text-dn-cream focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dn-red sm:text-[20px]"
+      className="group inline-flex items-center gap-3 rounded-full text-[16px] font-medium min-[380px]:gap-4 min-[380px]:text-[18px] text-dn-cream/85 transition-colors duration-300 hover:text-dn-cream focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dn-red sm:text-[20px]"
     >
-      <span className="grid size-12 place-items-center rounded-full border border-dn-cream/15 text-dn-cream/75 transition-colors duration-300 group-hover:border-dn-red group-hover:bg-dn-red group-hover:text-white">
+      <span className="grid size-11 place-items-center rounded-full border min-[380px]:size-12 border-dn-cream/15 text-dn-cream/75 transition-colors duration-300 group-hover:border-dn-red group-hover:bg-dn-red group-hover:text-white">
         {icon}
       </span>
       {children}

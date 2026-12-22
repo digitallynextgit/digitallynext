@@ -1,4 +1,4 @@
-// Public API of the services feature (previewed under /new/services). Import from '@/features/services' only.
+// Public API of the services feature (/services). Import from '@/features/services' only.
 export type { ServicePageContent, ServiceSlug } from './types';
 export { getService, getServiceSlugs, getServices, type ServiceEntry } from './lib';
 export { serviceJsonLd, serviceMetadata, servicesJsonLd, servicesMetadata } from './seo';

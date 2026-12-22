@@ -9,8 +9,8 @@
  */
 import { client } from '@/sanity/client';
 import { siteConfig } from '@/app/utils/seo';
-import { services } from '@/data/services';
-import { caseStudies } from '@/data/casestudy';
+import { getServices } from '@/features/services';
+import { getAllCaseStudies } from '@/features/case-studies';
 
 const BASE = siteConfig.siteUrl;
 
@@ -109,6 +109,9 @@ function keyPagesSection(): string {
     '## Key Pages',
     '',
     `- [Home](${BASE}/): Overview of Digitally Next, services, and client results.`,
+    `- [About](${BASE}/about): Who we are, what we believe and the people behind Digitally Next.`,
+    `- [Services](${BASE}/services): The five services and how they work together.`,
+    `- [Design Portfolio](${BASE}/design-portfolio): Websites we have designed and built.`,
     `- [Case Studies](${BASE}/case-studies): Client growth stories and measurable outcomes.`,
     `- [Insights / Blog](${BASE}/blog): Articles on marketing, SEO, AI search, hiring, and growth.`,
     `- [Careers](${BASE}/careers): Open roles, culture, and how we hire.`,
@@ -117,13 +120,15 @@ function keyPagesSection(): string {
 }
 
 function servicesSection(): string {
-  const items = services.map((s) => `- [${cleanTitle(s.title)}](${BASE}/services/${s.slug}): ${s.metaDescription}`);
+  const items = getServices().map(
+    (s) => `- [${cleanTitle(s.page.meta.title)}](${BASE}/services/${s.slug}): ${s.page.meta.description}`
+  );
   return `## Services\n\n${items.join('\n')}`;
 }
 
 function caseStudiesSection(): string {
-  const items = caseStudies.map(
-    (c) => `- [${cleanTitle(c.metaTitle)}](${BASE}/case-studies/${c.slug}): ${c.metaDescription}`
+  const items = getAllCaseStudies().map(
+    (c) => `- [${cleanTitle(c.metaTitle)}](${BASE}/case-studies/${c.slug}): ${c.summary}`
   );
   return `## Case Studies\n\n${items.join('\n')}`;
 }

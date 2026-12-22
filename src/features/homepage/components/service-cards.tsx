@@ -103,7 +103,7 @@ function ServiceCard({ service, wide, solo }: { service: Service; wide: boolean;
           <p className="mt-2 text-[14px] leading-relaxed text-dn-cream/55 sm:mt-3 sm:text-[15px]">
             {service.description}
           </p>
-          <span className="mt-4 inline-flex items-center gap-3 text-sm font-medium text-dn-cream sm:mt-6">
+          <span className="mt-4 inline-flex items-center gap-3 text-sm font-medium whitespace-nowrap text-dn-cream sm:mt-6">
             Read More
             <span className="grid size-9 place-items-center rounded-full border border-dn-cream/15 transition-colors duration-300 group-hover:border-dn-red group-hover:bg-dn-red">
               <ArrowRight className="size-4 transition-transform duration-300 group-hover:-rotate-45" aria-hidden />

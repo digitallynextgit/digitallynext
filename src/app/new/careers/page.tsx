@@ -1,26 +1,42 @@
-import type { Metadata } from 'next';
 import JsonLd from '@/components/seo/JsonLd';
+import { client } from '@/sanity/client';
+import { serverClient } from '@/sanity/serverClient';
+import { employeeStoriesQuery, postsByCategoryTitleQuery } from '@/sanity/queries';
 import { buildMetadata, webPageJsonLd } from '@/app/utils/seo';
-import { CareersPage } from '@/features/careers';
+import CareersPageClient, { type EmployeeStory, type HrCornerPost } from './CareersPageClient';
 
-const TITLE = 'Careers | Digitally Next';
-const DESCRIPTION =
-  'Join Digitally Next - a growth-driven global digital marketing agency. Explore open roles across strategy, performance, content, design, and engineering.';
-
-// Open roles come from DN's HR system; refresh the page at most every five minutes.
-export const revalidate = 300;
-
-// Redesign preview: keep it out of search until it goes live at /careers.
-export const metadata: Metadata = {
-  ...buildMetadata({ title: TITLE, description: DESCRIPTION, path: '/new/careers' }),
+// The old design, kept under /new for reference: out of search.
+export const metadata = {
+  ...buildMetadata({
+    title: 'Careers | Digitally Next',
+    description:
+      'Join Digitally Next - a growth-driven global digital marketing agency. Explore open roles across strategy, performance, content, design, and engineering.',
+    path: '/careers',
+  }),
   robots: { index: false, follow: true },
 };
 
-export default function NewCareersRoute() {
+// Revalidate every 60 seconds so newly published HR Corner posts show up promptly
+export const revalidate = 60;
+
+export default async function CareersPage() {
+  const [hrCornerPosts, employeeStories] = await Promise.all([
+    client.fetch<HrCornerPost[]>(postsByCategoryTitleQuery, { title: 'Career Talks - HR Corner' }),
+    serverClient.fetch<EmployeeStory[]>(employeeStoriesQuery),
+  ]);
+
   return (
     <>
-      <JsonLd id="ld-careers" data={webPageJsonLd({ title: TITLE, description: DESCRIPTION, path: '/new/careers' })} />
-      <CareersPage />
+      <JsonLd
+        id="ld-careers"
+        data={webPageJsonLd({
+          title: 'Careers | Digitally Next',
+          description:
+            'Join Digitally Next - explore open roles across strategy, performance, content, design, and engineering.',
+          path: '/careers',
+        })}
+      />
+      <CareersPageClient hrCornerPosts={hrCornerPosts} employeeStories={employeeStories} />
     </>
   );
 }

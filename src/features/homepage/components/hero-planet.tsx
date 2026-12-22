@@ -179,7 +179,7 @@ export function HeroPlanet({ className }: { className?: string }) {
                 className={cn(
                   'absolute top-0 flex -translate-y-1/2 items-center gap-2 rounded-full px-3 py-1.5 font-dn-mono text-[10px] font-medium tracking-[0.08em] whitespace-nowrap uppercase backdrop-blur-md sm:text-[11px]',
                   highlight
-                    ? 'left-5 bg-dn-red text-white shadow-[0_0_28px_rgba(237,34,38,0.55)] ring-1 ring-[#ff6b6e]/60'
+                    ? 'left-5 bg-dn-red text-white max-[379px]:top-5 max-[379px]:left-0 max-[379px]:-translate-x-1/2 max-[379px]:translate-y-0 shadow-[0_0_28px_rgba(237,34,38,0.55)] ring-1 ring-[#ff6b6e]/60'
                     : '-left-3.5 bg-dn-ink/60 text-dn-cream ring-1 ring-dn-cream/20'
                 )}
               >
