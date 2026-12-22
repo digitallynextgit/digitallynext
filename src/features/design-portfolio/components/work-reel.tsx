@@ -15,6 +15,8 @@ const STEP_VH = 0.6;
 const ARC = 30;
 /** Gap between neighbouring cards along the drum, in px. */
 const GAP = 56;
+/** Viewing distance for the drum, in px. */
+const PERSPECTIVE = 1700;
 /** How quickly the reel catches up with the scroll (higher is snappier). */
 const FOLLOW = 8.5;
 /** After the scroll rests this long (ms), the reel settles on the nearest site. */
@@ -81,7 +83,11 @@ export function WorkReel({ sites, className }: { sites: PortfolioSite[]; classNa
       // blur makes it the offset parent of its letters, so walk the offsets up to the track.
       glyphs = Array.from(track.querySelectorAll<HTMLSpanElement>('[data-glyph]'), (el) => {
         let x = el.offsetLeft + el.offsetWidth / 2;
-        for (let p = el.offsetParent as HTMLElement | null; p && p !== track; p = p.offsetParent as HTMLElement | null) {
+        for (
+          let p = el.offsetParent as HTMLElement | null;
+          p && p !== track;
+          p = p.offsetParent as HTMLElement | null
+        ) {
           x += p.offsetLeft;
         }
         return { el, cx: x };
@@ -100,6 +106,7 @@ export function WorkReel({ sites, className }: { sites: PortfolioSite[]; classNa
       // The drum: each card sits on a cylinder, turned by its distance from the active slot.
       const cardH = cardRefs.current[0]?.offsetHeight ?? 360;
       const radius = (cardH + GAP) / ((ARC * Math.PI) / 180);
+      const half = stage.offsetHeight / 2;
       cardRefs.current.forEach((card, i) => {
         if (!card) return;
         const d = i - current;
@@ -110,13 +117,15 @@ export function WorkReel({ sites, className }: { sites: PortfolioSite[]; classNa
         }
         const rad = (theta * Math.PI) / 180;
         const ad = Math.abs(d);
+        const lift = radius * Math.sin(rad);
+        const sink = radius * (1 - Math.cos(rad));
         card.style.visibility = 'visible';
-        card.style.transform = `translate3d(-50%, -50%, 0) translate3d(0, ${radius * Math.sin(rad)}px, ${
-          radius * (Math.cos(rad) - 1)
-        }px) rotateX(${-theta}deg)`;
-        card.style.opacity = String(clamp(1 - ad * 0.3, 0, 1));
-        card.style.filter =
-          ad < 0.02 ? 'none' : `blur(${Math.min(5, ad * 2.2)}px) brightness(${1 - Math.min(0.5, ad * 0.4)})`;
+        card.style.transform = `translate3d(-50%, -50%, 0) translate3d(0, ${lift}px, ${-sink}px) rotateX(${-theta}deg)`;
+        // Every card stays fully opaque and sharp until half of it has left the screen (its middle,
+        // as the perspective draws it, crosses the top or bottom edge); only then does it soften.
+        const middle = (Math.abs(lift) * PERSPECTIVE) / (PERSPECTIVE + sink);
+        const out = clamp((middle - half) / (cardH / 4), 0, 1);
+        card.style.filter = out < 0.01 ? 'none' : `blur(${out * 5}px) brightness(${1 - out * 0.5})`;
         card.style.zIndex = String(100 - Math.round(ad * 10));
 
         // The name bar: in quickly as the card arrives from below, out slowly as it turns up.
@@ -187,8 +196,7 @@ export function WorkReel({ sites, className }: { sites: PortfolioSite[]; classNa
       const step = window.innerHeight * STEP_VH;
       const target = clamp(-box.top / step, 0, n - 1);
       const previous = current < 0 ? target : current;
-      current =
-        reduce || current < 0 ? target : previous + (target - previous) * (1 - Math.exp(-dt * FOLLOW));
+      current = reduce || current < 0 ? target : previous + (target - previous) * (1 - Math.exp(-dt * FOLLOW));
       if (Math.abs(target - current) < 0.0004) current = target;
       const velocity = (current - previous) / Math.max(dt, 0.001);
 
@@ -249,15 +257,15 @@ export function WorkReel({ sites, className }: { sites: PortfolioSite[]; classNa
       className={cn('relative', className)}
       style={{ height: `calc(${(n - 1) * STEP_VH * 100}vh + 100vh)` }}
     >
-      <div
-        ref={stageRef}
-        className="sticky top-0 h-screen overflow-hidden bg-black [--card-w:min(38vw,620px)]"
-      >
+      <div ref={stageRef} className="sticky top-0 h-screen overflow-hidden bg-black [--card-w:min(38vw,620px)]">
         <canvas ref={starsRef} aria-hidden className="absolute inset-0 size-full" />
 
         {/* The names, one letter per box so each can be bent round the wall. */}
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-1/2">
-          <div ref={trackRef} className="absolute top-0 left-0 flex items-center whitespace-nowrap will-change-transform">
+          <div
+            ref={trackRef}
+            className="absolute top-0 left-0 flex items-center whitespace-nowrap will-change-transform"
+          >
             {sites.map((s, i) => (
               <Fragment key={s.url}>
                 <span
@@ -287,7 +295,7 @@ export function WorkReel({ sites, className }: { sites: PortfolioSite[]; classNa
         <div aria-hidden className={cn(styles.reelFocus, styles.reelFocusRight)} />
         <div aria-hidden className={styles.reelVignette} />
 
-        <div className="absolute inset-0 [perspective:1700px]">
+        <div className="absolute inset-0" style={{ perspective: `${PERSPECTIVE}px` }}>
           {sites.map((s, i) => (
             <a
               key={s.url}
