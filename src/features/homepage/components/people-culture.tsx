@@ -4,18 +4,11 @@ import { ArrowUpRight, Instagram } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { SOCIAL_LINKS, CAREERS_HREF } from '@/config/site';
 import { CULTURE_COLUMNS, CULTURE_VALUES } from '../constants';
-import type { CultureCaption, CulturePhoto } from '../types';
+import type { CulturePhoto } from '../types';
 import { Container } from '@/components/site/ui/primitives';
 import { Reveal } from '@/components/site/ui/reveal';
 
 const INSTAGRAM_HREF = SOCIAL_LINKS.find((link) => link.network === 'instagram')?.href ?? '';
-
-const CAPTION_TONES: Record<CultureCaption['tone'], string> = {
-  ink: 'bg-dn-ink text-dn-chalk',
-  red: 'bg-dn-red text-white',
-  white: 'bg-[#fffdfa] text-dn-ink',
-  teal: 'bg-dn-teal text-dn-ink',
-};
 
 /**
  * Each design column starts a little lower than the one before, so the mosaic steps down. On two
@@ -25,7 +18,7 @@ const COLUMN_OFFSETS = ['', 'pt-5 lg:pt-[29px]', 'lg:pt-8', 'pt-5 lg:pt-[57px]']
 
 /**
  * People & culture (Figma "08 People & culture"), set in the site's text face as the design is:
- * the headline and buttons, a stepped mosaic of team photos with caption cards, and four values.
+ * the headline and buttons, a stepped mosaic of team photos (no text over them), and four values.
  */
 export function PeopleCulture() {
   return (
@@ -74,13 +67,7 @@ export function PeopleCulture() {
             <Reveal
               key={column[0]?.src}
               delay={index * 0.08}
-              className={cn(
-                'flex flex-col',
-                // From sm up a caption hangs below its photo, so one under the first photo needs room
-                // before the next photo. On phones it sits inside the photo instead.
-                column[0]?.caption ? 'gap-3 sm:gap-[72px] lg:gap-[62px]' : 'gap-3 sm:gap-[18px]',
-                COLUMN_OFFSETS[index]
-              )}
+              className={cn('flex flex-col gap-3 sm:gap-[18px]', COLUMN_OFFSETS[index])}
             >
               {column.map((photo) => (
                 <MosaicPhoto key={photo.src} photo={photo} />
@@ -112,31 +99,19 @@ export function PeopleCulture() {
 
 function MosaicPhoto({ photo }: { photo: CulturePhoto }) {
   return (
-    <figure className="relative">
-      <div
-        className={cn(
-          'group relative overflow-hidden rounded-[14px] bg-dn-ink/5',
-          photo.shape === 'tall' ? 'aspect-[319/398]' : 'aspect-[319/239]'
-        )}
-      >
-        <Image
-          src={photo.src}
-          alt={photo.alt}
-          fill
-          sizes="(min-width: 1024px) 25vw, 50vw"
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-        />
-      </div>
-      {photo.caption && (
-        <figcaption
-          className={cn(
-            'absolute inset-x-2 bottom-2 rounded-[10px] px-3 py-2.5 text-[12px] leading-[1.35] font-semibold tracking-[-0.015em] shadow-[0_12px_28px_rgba(0,0,0,0.16)] sm:inset-x-3.5 sm:top-[calc(100%-28px)] sm:bottom-auto sm:rounded-[12px] sm:px-[18px] sm:py-4 sm:text-[14.4px]',
-            CAPTION_TONES[photo.caption.tone]
-          )}
-        >
-          {photo.caption.text}
-        </figcaption>
+    <div
+      className={cn(
+        'group relative overflow-hidden rounded-[14px] bg-dn-ink/5',
+        photo.shape === 'tall' ? 'aspect-[319/398]' : 'aspect-[319/239]'
       )}
-    </figure>
+    >
+      <Image
+        src={photo.src}
+        alt={photo.alt}
+        fill
+        sizes="(min-width: 1024px) 25vw, 50vw"
+        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+      />
+    </div>
   );
 }

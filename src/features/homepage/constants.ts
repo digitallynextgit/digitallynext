@@ -268,7 +268,6 @@ export const CULTURE_COLUMNS: CulturePhoto[][] = [
       src: '/careers/c7.webp',
       alt: 'The Digitally Next team in front of the superhero mural at the office',
       shape: 'tall',
-      caption: { text: 'Strategists, creators, engineers and AI specialists in one team.', tone: 'ink' },
     },
     { src: '/careers/c1.webp', alt: 'A team meeting around the conference table', shape: 'short' },
   ],
@@ -278,7 +277,6 @@ export const CULTURE_COLUMNS: CulturePhoto[][] = [
       src: '/careers/c6.webp',
       alt: 'A team selfie at the office Christmas party',
       shape: 'tall',
-      caption: { text: 'Clarity, collaboration and accountability as everyday habits.', tone: 'red' },
     },
   ],
   [
@@ -287,7 +285,6 @@ export const CULTURE_COLUMNS: CulturePhoto[][] = [
       src: '/figma/careers/careers-team.webp',
       alt: 'Team members celebrating together in the studio',
       shape: 'short',
-      caption: { text: 'Clients across technology, healthcare, BFSI, D2C, consulting and art.', tone: 'white' },
     },
   ],
   [
@@ -296,7 +293,6 @@ export const CULTURE_COLUMNS: CulturePhoto[][] = [
       src: '/careers/c2.webp',
       alt: 'A group selfie under the Merry Christmas banner',
       shape: 'tall',
-      caption: { text: 'Brands served in the USA, UK, Europe, the Middle East and APAC.', tone: 'teal' },
     },
   ],
 ];

@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -45,18 +44,7 @@ export function Faq() {
             </span>
           </h2>
 
-          {/* The team photo, with nothing set over it. */}
-          <div className="group relative mt-10 hidden aspect-[5/4] overflow-hidden rounded-[26px] bg-dn-ink sm:block">
-            <Image
-              src="/careers/c3.webp"
-              alt="Members of the Digitally Next team"
-              fill
-              sizes="(min-width: 1280px) 470px, (min-width: 1024px) 40vw, 100vw"
-              className="object-cover object-[50%_30%] transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-            />
-          </div>
-
-          <AskUs className="mt-8 hidden lg:flex" />
+          <AskUs className="mt-10 hidden lg:flex" />
         </Reveal>
 
         <Reveal delay={0.1}>

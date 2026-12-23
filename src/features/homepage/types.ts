@@ -95,15 +95,11 @@ export type CaseStudyRow = {
 
 export type FaqItem = { question: string; answer: string };
 
-/** A caption card that overlaps the bottom edge of a culture photo. */
-export type CultureCaption = { text: string; tone: 'ink' | 'red' | 'white' | 'teal' };
-
 export type CulturePhoto = {
   src: string;
   alt: string;
   /** `tall` is 319 × 398 in the design, `short` 319 × 239. */
   shape: 'tall' | 'short';
-  caption?: CultureCaption;
 };
 
 export type CultureValue = {
