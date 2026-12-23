@@ -43,6 +43,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# sized image copies, made by scripts/build-images.mjs at build
+/public/_img/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

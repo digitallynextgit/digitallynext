@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import imageSizes from './src/config/image-sizes.json';
 
 const ALLOWED_ORIGIN = 'https://www.digitallynext.com';
 
@@ -53,6 +54,14 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ['192.168.29.*', '192.168.29.66'],
 
   images: {
+    // Every image is served by src/lib/image-loader.ts: local photos as the sized WebP copies that
+    // scripts/build-images.mjs makes at build, CMS and stock photos by their own CDN. Nothing goes
+    // through the hosted optimiser, so no image fails when its monthly allowance runs out.
+    loader: 'custom',
+    loaderFile: './src/lib/image-loader.ts',
+    // The widths the build makes copies at; one list for both, in src/config/image-sizes.json.
+    deviceSizes: imageSizes.deviceSizes,
+    imageSizes: imageSizes.imageSizes,
     qualities: [100, 75],
     remotePatterns: [
       {
@@ -98,6 +107,12 @@ const nextConfig: NextConfig = {
         // The old design, kept under /new for reference: out of search whatever a page says.
         source: '/new/:path*',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }],
+      },
+      {
+        // The sized image copies: kept a day, then refreshed in the background, so a repeat visit
+        // does not ask for every photo again. Their names carry no hash, hence not a year.
+        source: '/_img/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=2592000' }],
       },
     ];
   },

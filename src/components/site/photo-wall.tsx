@@ -35,12 +35,16 @@ export function PhotoWall({ photos, className }: { photos: WallPhoto[]; classNam
             style={{ '--wall-speed': SPEEDS[col] } as CSSProperties}
           >
             {column.map((photo, i) => (
-              <div key={`${photo.src}-${i}`} className="relative aspect-[4/5] overflow-hidden rounded-[16px] bg-dn-ink">
+              <div
+                key={`${photo.src}-${i}`}
+                className={cn('relative aspect-[4/5] overflow-hidden rounded-[16px]', styles.tile)}
+              >
                 <Image
                   src={photo.src}
                   alt=""
                   fill
-                  sizes="(min-width: 1024px) 24vw, 50vw"
+                  // A landscape photo filling a portrait tile is shown wider than the tile.
+                  sizes="(min-width: 1024px) 40vw, 90vw"
                   // The first three photos of each column are in view as the hero paints (reversed
                   // columns start half way down, on a repeat of them), so none of their copies wait.
                   loading={i % size < 3 ? 'eager' : 'lazy'}

@@ -471,7 +471,7 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       about: {
-        logoSrc: '/figma/case-study/signia.webp',
+        logoSrc: '/case-studies/signia-logo.webp',
         quote:
           'Signia is a world-leading hearing aid brand dedicated to creating life-enhancing technology that empowers people to hear brilliantly. With cutting-edge Integrated Xperience technology, Signia delivers natural, effortless hearing in real-world conversations, helping people stay connected, confident, and fully engaged in every moment of life.',
         fields: [
@@ -640,7 +640,7 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       about: {
-        logoSrc: '/figma/case-study/signia.webp',
+        logoSrc: '/case-studies/signia-logo.webp',
         quote:
           'Signia is a world-leading hearing aid brand dedicated to creating life-enhancing technology that empowers people to hear brilliantly. With cutting-edge Integrated Xperience technology, Signia delivers natural, effortless hearing in real-world conversations, helping people stay connected, confident, and fully engaged in every moment of life.',
         fields: [
@@ -809,7 +809,7 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       about: {
-        logoSrc: '/figma/case-study/signia.webp',
+        logoSrc: '/case-studies/signia-logo.webp',
         quote:
           'Signia is a world-leading hearing aid brand dedicated to creating life-enhancing technology that empowers people to hear brilliantly. With cutting-edge Integrated Xperience technology, Signia delivers natural, effortless hearing in real-world conversations, helping people stay connected, confident, and fully engaged in every moment of life.',
         fields: [
@@ -975,7 +975,7 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       about: {
-        logoSrc: '/figma/case-study/signia.webp',
+        logoSrc: '/case-studies/signia-logo.webp',
         quote:
           'Signia is a world-leading hearing aid brand dedicated to creating life-enhancing technology that empowers people to hear brilliantly. With cutting-edge Integrated Xperience technology, Signia delivers natural, effortless hearing in real-world conversations, helping people stay connected, confident, and fully engaged in every moment of life.',
         fields: [

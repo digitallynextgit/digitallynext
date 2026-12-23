@@ -9,6 +9,13 @@
   animation-name: wall-down;
 }
 
+/* A tile shows a little lighter than the hero before its photo arrives, so the drift reads
+   even on a slow connection. */
+.tile {
+  background: #1c1c1c;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
 @keyframes wall-up {
   from {
     transform: translateY(0);
