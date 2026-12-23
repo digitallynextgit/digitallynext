@@ -53,6 +53,7 @@ export const CONTACT = {
 
 /** Header menu, in the order the client set. Services and Company open dropdown panels. */
 export const NAV_ITEMS: NavItem[] = [
+  { label: 'Home', href: HOME_HREF },
   { label: 'Services', href: SERVICES_HREF, menu: 'services' },
   { label: 'Portfolio', href: PORTFOLIO_HREF },
   { label: 'Case Studies', href: CASE_STUDIES_HREF },

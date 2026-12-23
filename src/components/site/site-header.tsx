@@ -85,6 +85,8 @@ export function SiteHeader() {
 
   // The item for the page you are on: its own link, or for Services and Company, one of their links.
   const isHere = (href: string) => {
+    // Home is only the homepage itself, not a section link on it ('/#…') or every page under '/'.
+    if (href === HOME_HREF) return pathname === HOME_HREF;
     const path = href.split('#')[0] ?? '';
     return path !== '' && path !== HOME_HREF && (pathname === path || pathname.startsWith(`${path}/`));
   };
@@ -119,7 +121,7 @@ export function SiteHeader() {
               const key = item.menu;
               const isOpen = key !== undefined && openPanel === key;
               const itemClass =
-                'relative flex h-11 items-center gap-1.5 rounded-full px-4 text-[15px] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dn-red xl:px-5';
+                'relative flex h-11 items-center gap-1.5 rounded-full px-3 text-[15px] whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dn-red xl:px-5';
               const pill = pillOn === item.label && (
                 <motion.span
                   layoutId="dn-nav-pill"
