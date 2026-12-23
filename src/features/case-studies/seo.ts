@@ -105,7 +105,7 @@ export function caseStudyJsonLd(c: CaseStudy) {
         publisher: {
           '@type': 'Organization',
           name: siteConfig.siteName,
-          logo: { '@type': 'ImageObject', url: absoluteUrl('/logo.webp') },
+          logo: { '@type': 'ImageObject', url: absoluteUrl(siteConfig.logo) },
         },
         isPartOf: { '@type': 'WebSite', name: siteConfig.siteName, url: siteConfig.siteUrl },
       },

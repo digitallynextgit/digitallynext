@@ -16,6 +16,8 @@ export const siteConfig = {
     'blog',
   ],
   defaultOgImage: '/logo1.webp',
+  /** The Organization logo in structured data: the dark wordmark, which reads on white (Google shows it on white). */
+  logo: '/logo1.webp',
 };
 
 export function absoluteUrl(path: string) {
@@ -63,7 +65,7 @@ export function organizationJsonLd() {
     '@type': 'Organization',
     name: siteConfig.siteName,
     url: siteConfig.siteUrl,
-    logo: absoluteUrl('/logo.webp'),
+    logo: absoluteUrl(siteConfig.logo),
   };
 }
 
@@ -98,7 +100,7 @@ export function articleJsonLd(input: {
     publisher: {
       '@type': 'Organization',
       name: siteConfig.siteName,
-      logo: { '@type': 'ImageObject', url: absoluteUrl('/logo.webp') },
+      logo: { '@type': 'ImageObject', url: absoluteUrl(siteConfig.logo) },
     },
     keywords: input.tags,
   };
@@ -125,7 +127,7 @@ export function newsArticleJsonLd(input: {
     publisher: {
       '@type': 'Organization',
       name: siteConfig.siteName,
-      logo: { '@type': 'ImageObject', url: absoluteUrl('/logo.webp') },
+      logo: { '@type': 'ImageObject', url: absoluteUrl(siteConfig.logo) },
     },
     keywords: input.tags,
   };
