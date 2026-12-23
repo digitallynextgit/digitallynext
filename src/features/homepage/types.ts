@@ -48,10 +48,11 @@ export type Alliance = { name: string; logo: { src: string; width: number; heigh
 export type Award = {
   body: string;
   title: string;
+  /** Set after the title in the serif-italic accent: the year, or the last words of the award's name. */
   edition: string;
-  /** One line beside the badge. The badge already shows the award's name, so do not repeat it here. */
+  /** One line under the title. The badge already shows the award's name, so do not repeat it here. */
   summary: string;
-  /** The official award badge, on a transparent background. */
+  /** The official award badge or a photo of the trophy, cut out on a transparent background and trimmed. */
   badge: { src: string; width: number; height: number; alt: string };
 };
 export type ClientLogo = {

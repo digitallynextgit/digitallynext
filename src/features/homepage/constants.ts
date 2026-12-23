@@ -188,7 +188,7 @@ export const ALLIANCES: Alliance[] = [
   { name: 'Onfinity', logo: { src: '/homepage/logos/onfinity-wordmark-on-dark.webp', width: 469, height: 117 } },
 ];
 
-/** From the content brief. Add more only with the approved photo, exact name, awarding body and year. */
+/** From the content brief. The About page shows this one too. */
 export const AWARD: Award = {
   body: 'CorporateLiveWire',
   title: 'Global Awards',
@@ -201,6 +201,50 @@ export const AWARD: Award = {
     alt: 'CorporateLiveWire Global Awards 2023/24 Winner badge',
   },
 };
+
+/**
+ * Every award, in the order shown. DN supplied the three trophy photos; their text comes only from
+ * what is printed on them. Add more only with the approved photo, exact name, awarding body and year.
+ */
+export const AWARDS: Award[] = [
+  AWARD,
+  {
+    body: 'IIA – Delhi & Haryana',
+    title: 'MSME Udyog Samman',
+    edition: '2026',
+    summary: 'For Technology & Digital Transformation.',
+    badge: {
+      src: '/homepage/awards/msme-udyog-samman-2026.webp',
+      width: 704,
+      height: 1200,
+      alt: 'MSME Udyog Samman 2026 trophy for Technology & Digital Transformation, organised by IIA – Delhi & Haryana',
+    },
+  },
+  {
+    body: 'Co-organised with WASME',
+    title: 'MSME Champions',
+    edition: 'of Change',
+    summary: 'For Digital Transformation (AI\u00a0&\u00a0Data).',
+    badge: {
+      src: '/homepage/awards/msme-champions-of-change.webp',
+      width: 930,
+      height: 1200,
+      alt: 'MSME Champions of Change Awards trophy for Digital Transformation (AI & Data), presented to Digitally Next',
+    },
+  },
+  {
+    body: 'WASME',
+    title: 'Global Excellence Awards',
+    edition: '2025',
+    summary: 'Awarded at the 29th ICSME, New\u00a0Delhi.',
+    badge: {
+      src: '/homepage/awards/wasme-global-excellence-2025.webp',
+      width: 587,
+      height: 1200,
+      alt: 'WASME Global Excellence Awards 2025 trophy, awarded at the 29th International Conference on Small and Medium Enterprises (ICSME)',
+    },
+  },
+];
 
 /** Client work only. Hard2Soft (client10/22) is DN-owned and is excluded on purpose. */
 export const CLIENT_LOGOS: ClientLogo[] = [
