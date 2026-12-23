@@ -25,7 +25,8 @@ export function ProofBand() {
               alt={AWARD.badge.alt}
               width={AWARD.badge.width}
               height={AWARD.badge.height}
-              sizes="(min-width: 1024px) 224px, 150px"
+              // --badge-w: 112px, 150px from sm, clamp(170px, 14vw, 224px) from lg.
+              sizes="(min-width: 1600px) 224px, (min-width: 1215px) 14vw, (min-width: 1024px) 170px, (min-width: 640px) 150px, 112px"
               className={styles.badgeImg}
             />
             <span aria-hidden className={styles.sheen} style={{ maskImage: mask, WebkitMaskImage: mask }} />

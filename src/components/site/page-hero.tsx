@@ -14,16 +14,19 @@ export function PageHero({
   lead,
   accent,
   photos,
+  wallSizes,
 }: {
   /** The heading's id; the section is labelled by it. */
   id: string;
   lead: string;
   accent: string;
   photos: WallPhoto[];
+  /** The photo wall's `sizes`, when the page shows the same photos further down (see PhotoWall). */
+  wallSizes?: string;
 }) {
   return (
     <section aria-labelledby={id} className={styles.hero}>
-      <PhotoWall photos={photos} />
+      <PhotoWall photos={photos} sizes={wallSizes} />
       <div aria-hidden className={styles.washSide} />
       <div aria-hidden className={styles.washFoot} />
 

@@ -173,6 +173,8 @@ export default function Footer() {
           alt="Digitally Next Logo"
           width={800}
           height={200}
+          // Full width inside the 40px side padding, up to max-w-8xl (88rem).
+          sizes="(min-width: 1488px) 1408px, calc(100vw - 80px)"
           className="w-full max-w-8xl h-auto object-contain"
           priority={false}
         />

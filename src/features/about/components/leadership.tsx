@@ -55,7 +55,13 @@ function LeaderRow({ leader }: { leader: Leader }) {
     <div className={styles.row}>
       <span className={cn('font-dn-display font-semibold', styles.mark)}>
         {leader.photo ? (
-          <Image src={leader.photo.src} alt={leader.photo.alt} fill sizes="176px" className={styles.markPhoto} />
+          <Image
+            src={leader.photo.src}
+            alt={leader.photo.alt}
+            fill // .mark is clamp(120px, 11.5vw, 176px).
+            sizes="(min-width: 1531px) 176px, (min-width: 1044px) 11.5vw, 120px"
+            className={styles.markPhoto}
+          />
         ) : (
           <>
             <span aria-hidden className={styles.markGlow} />

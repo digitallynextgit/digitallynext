@@ -10,7 +10,13 @@ export function PhotoRun() {
       <div className={styles.run}>
         {photos.map((src, i) => (
           <div key={`${src}-${i}`} className={styles.runPhoto}>
-            <Image src={src} alt="" fill sizes="340px" className="object-cover" />
+            <Image
+              src={src}
+              alt=""
+              fill // .runPhoto is clamp(200px, 22vw, 340px).
+              sizes="(min-width: 1546px) 340px, (min-width: 910px) 22vw, 200px"
+              className="object-cover"
+            />
           </div>
         ))}
       </div>

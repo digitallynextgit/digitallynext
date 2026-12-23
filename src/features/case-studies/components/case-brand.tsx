@@ -72,15 +72,18 @@ export function CaseBrand({
 }) {
   if (logo) {
     const file = tone === 'color' && logo.color ? logo.color : logo;
+    const height = logoHeight(file, size);
+    // Drawn at a fixed height and capped width at every screen size, so this is its exact width.
+    const shownWidth = Math.ceil(Math.min((height * file.width) / file.height, MAX_WIDTH[size]));
     return (
       <Image
         src={file.src}
         alt={decorative ? '' : name}
         width={file.width}
         height={file.height}
-        sizes="240px"
+        sizes={`${shownWidth}px`}
         className={cn('w-auto object-contain', tone === 'color' && !logo.color && 'brightness-0', className)}
-        style={{ height: logoHeight(file, size), maxWidth: MAX_WIDTH[size] }}
+        style={{ height, maxWidth: MAX_WIDTH[size] }}
       />
     );
   }

@@ -9,6 +9,8 @@ export function CasesHero({ cases }: { cases: CaseSummary[] }) {
       lead="Case"
       accent="Studies."
       photos={cases.map((c) => ({ src: c.image, position: c.imagePosition }))}
+      // Below lg the list shows these photos at this size (case-row), so the wall reuses them.
+      wallSizes="(min-width: 1024px) 40vw, (min-width: 640px) 92vw, calc(100vw - 40px)"
     />
   );
 }

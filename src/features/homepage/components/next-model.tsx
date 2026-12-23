@@ -162,7 +162,7 @@ function StepCard({ step }: { step: NextStep }) {
               alt=""
               width={step.icon.width}
               height={step.icon.height}
-              sizes="140px"
+              sizes="(min-width: 640px) 140px, 128px"
               className="size-full object-contain transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2 group-hover:scale-[1.06]"
             />
           </div>

@@ -12,7 +12,19 @@ const SPEEDS = ['72s', '92s', '80s'];
  * placed, behind the content, across the screen on a phone and on the right from lg up. It is
  * decoration only; the hero adds its own washes so the text stays readable.
  */
-export function PhotoWall({ photos, className }: { photos: WallPhoto[]; className?: string }) {
+/** On a phone the wall is a dimmed, drifting background, so it takes a lighter copy. */
+const WALL_SIZES = '(min-width: 1024px) 40vw, 50vw';
+
+export function PhotoWall({
+  photos,
+  sizes = WALL_SIZES,
+  className,
+}: {
+  photos: WallPhoto[];
+  /** Pass a section's own `sizes` when it shows the same photos, so the browser fetches each once. */
+  sizes?: string;
+  className?: string;
+}) {
   // Deal the photos into columns, then repeat each column's set so one pass is taller than the wall.
   const columns = SPEEDS.map((_, col) => {
     const set = photos.filter((_, i) => i % SPEEDS.length === col);
@@ -43,8 +55,7 @@ export function PhotoWall({ photos, className }: { photos: WallPhoto[]; classNam
                   src={photo.src}
                   alt=""
                   fill
-                  // A landscape photo filling a portrait tile is shown wider than the tile.
-                  sizes="(min-width: 1024px) 40vw, 90vw"
+                  sizes={sizes}
                   // The first three photos of each column are in view as the hero paints (reversed
                   // columns start half way down, on a repeat of them), so none of their copies wait.
                   loading={i % size < 3 ? 'eager' : 'lazy'}
