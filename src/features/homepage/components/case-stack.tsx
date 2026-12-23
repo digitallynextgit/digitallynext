@@ -178,7 +178,8 @@ function StackCard({
                   src={cs.image}
                   alt=""
                   fill
-                  sizes="(min-width: 1024px) 55vw, 100vw"
+                  // Below lg the photo is the card's width, the screen less its 20px gutters.
+                  sizes="(min-width: 1024px) 55vw, calc(100vw - 40px)"
                   className="object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
                   style={{ objectPosition: cs.imagePosition }}
                 />

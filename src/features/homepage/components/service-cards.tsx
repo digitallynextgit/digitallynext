@@ -80,7 +80,10 @@ function ServiceCard({ service, wide, solo }: { service: Service; wide: boolean;
             alt=""
             width={service.icon.width}
             height={service.icon.height}
-            sizes={wide ? '(min-width: 1280px) 200px, 140px' : '140px'}
+            // The object's width at each breakpoint: 92px on a phone, up to 168px from sm, 200px on xl.
+            sizes={
+              wide ? '(min-width: 1280px) 200px, (min-width: 640px) 168px, 92px' : '(min-width: 640px) 168px, 92px'
+            }
             className="h-auto w-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2 group-hover:scale-[1.05]"
           />
         </div>

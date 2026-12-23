@@ -217,8 +217,9 @@ function ChapterVisual({
             src={block.main.src}
             alt={block.main.alt}
             fill
-            // Larger than the frame: the photo is cover-cropped and zoomed up to 1.12 on scroll.
-            sizes="(min-width: 1024px) 75vw, 130vw"
+            // Larger than the frame: the photo is cover-cropped and zoomed up to 1.12 on scroll. On a
+            // phone the frame is the content width, so with the zoom it is about the screen's.
+            sizes="(min-width: 1024px) 75vw, 100vw"
             className="object-cover"
             style={{ objectPosition: block.main.position }}
           />
@@ -244,7 +245,7 @@ function ChapterVisual({
                 src={card.src}
                 alt={card.alt}
                 fill
-                sizes="(min-width: 1024px) 22vw, 40vw"
+                sizes="(min-width: 1024px) 22vw, 35vw"
                 className="object-cover"
                 style={{ objectPosition: card.position }}
               />
@@ -260,7 +261,7 @@ function ChapterVisual({
                 src={topCard.src}
                 alt={topCard.alt}
                 fill
-                sizes="(min-width: 1024px) 16vw, 30vw"
+                sizes="(min-width: 1024px) 16vw, 25vw"
                 className="object-cover"
                 style={{ objectPosition: topCard.position }}
               />

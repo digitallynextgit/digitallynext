@@ -111,7 +111,8 @@ export function BrandPanels() {
               alt=""
               fill
               priority={i < 2}
-              sizes="(min-width: 1024px) 60vw, 100vw"
+              // Below lg a panel is the content width (the screen less its 20px gutters).
+              sizes="(min-width: 1024px) 60vw, calc(100vw - 40px)"
               style={brand.imagePosition ? { objectPosition: brand.imagePosition } : undefined}
               className={cn(
                 'object-cover transition-[filter,scale] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',

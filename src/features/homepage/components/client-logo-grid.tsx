@@ -55,7 +55,8 @@ export function ClientLogoGrid({ logos }: { logos: ClientLogo[] }) {
             alt={client.name}
             width={client.width}
             height={client.height}
-            sizes="(min-width: 1024px) 180px, 120px"
+            // A logo is 30px tall on a phone, so never much past 100px wide there.
+            sizes="(min-width: 1024px) 180px, (min-width: 640px) 140px, 84px"
             className="w-auto max-w-full object-contain opacity-65 mix-blend-multiply grayscale transition-[opacity,filter] duration-500 group-hover:opacity-100 group-hover:grayscale-0"
             style={{ height: `calc(var(--logo-base) * ${logoScale(client)})` }}
           />

@@ -109,7 +109,8 @@ function MosaicPhoto({ photo }: { photo: CulturePhoto }) {
         src={photo.src}
         alt={photo.alt}
         fill
-        sizes="(min-width: 1024px) 25vw, 50vw"
+        // Below lg: two columns in the content width (the screen less 40px of gutters) with a 12px gap.
+        sizes="(min-width: 1024px) 25vw, calc(50vw - 26px)"
         className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
       />
     </div>
