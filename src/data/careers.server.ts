@@ -21,9 +21,8 @@ import { CAREERS_FALLBACK, CAREERS_FALLBACK_CAPTURED_AT } from '@/data/careersFa
 /**
  * Server-side reader for the DNMS (HRMS) public careers API.
  *
- * SECURITY: the endpoint sends `Access-Control-Allow-Origin: *`, so a
- * browser-side fetch would publish DNMS_CAREERS_API_KEY to anyone who opens
- * devtools. The key is therefore server-only and this module is marked
+ * SECURITY: DNMS_CAREERS_KEY also writes applications, so it must never reach
+ * a browser (DNMS sends no CORS headers for it). This module is marked
  * `server-only` - importing it from a client component fails the build rather
  * than leaking the key.
  *
@@ -159,9 +158,9 @@ function normaliseGroup(value: unknown): CareersDepartmentGroup | null {
  * the site.
  */
 export const fetchCareers = cache(async (mode: CareersMode): Promise<CareersDepartmentGroup[]> => {
-  const apiKey = process.env.DNMS_CAREERS_API_KEY;
+  const apiKey = process.env.DNMS_CAREERS_KEY;
   if (!apiKey) {
-    throw new CareersApiError('DNMS_CAREERS_API_KEY is not set. Add it to .env (server-only - never NEXT_PUBLIC_*).');
+    throw new CareersApiError('DNMS_CAREERS_KEY is not set. Add it to .env (server-only - never NEXT_PUBLIC_*).');
   }
 
   const url = `${CAREERS_ENDPOINT}?mode=${encodeURIComponent(mode)}`;
@@ -181,7 +180,7 @@ export const fetchCareers = cache(async (mode: CareersMode): Promise<CareersDepa
     const reason =
       {
         400: 'invalid or missing `mode` (must be exactly "full-time" or "internship")',
-        401: 'bad or missing X-API-Key - check DNMS_CAREERS_API_KEY',
+        401: 'bad or missing X-API-Key - check DNMS_CAREERS_KEY',
         500: 'the careers API is misconfigured on the DNMS side',
       }[response.status] ?? 'unexpected response';
     throw new CareersApiError(`Careers API returned ${response.status} for mode=${mode}: ${reason}`, response.status);

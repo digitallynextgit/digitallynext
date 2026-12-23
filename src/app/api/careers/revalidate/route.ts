@@ -1,25 +1,34 @@
-import { createHash, timingSafeEqual } from 'node:crypto';
+import { createHmac, timingSafeEqual } from 'node:crypto';
 import { revalidatePath, revalidateTag } from 'next/cache';
 
 export const dynamic = 'force-dynamic';
 
-const digest = (value: string) => createHash('sha256').update(value).digest();
+/** How far DNMS's clock and ours may drift, and how long a captured call stays usable. */
+const MAX_AGE_SECONDS = 300;
 
 /**
  * Called by DNMS whenever HR changes People › Careers (a role made Live, edited or removed), so the
  * careers pages show the change on the next visit instead of after the 5-minute refresh.
  *
- * Auth: `Authorization: Bearer <CAREERS_REVALIDATE_SECRET>`, the update key DNMS shows once under
- * Admin › Integrations › Careers website. Hashing both sides first keeps the compare constant-time
- * whatever the lengths.
+ * Auth: DNMS signs `careers-revalidate:<unix seconds>` with DNMS_CAREERS_KEY (HMAC-SHA256) and sends
+ * `X-DNMS-Timestamp` and `X-DNMS-Signature`. The key itself never travels, and an old call is
+ * refused after five minutes.
  */
 export async function POST(request: Request) {
-  const secret = process.env.CAREERS_REVALIDATE_SECRET;
-  if (!secret) {
-    return Response.json({ error: 'CAREERS_REVALIDATE_SECRET is not set.' }, { status: 500 });
+  const key = process.env.DNMS_CAREERS_KEY;
+  if (!key) {
+    return Response.json({ error: 'DNMS_CAREERS_KEY is not set.' }, { status: 500 });
   }
-  const sent = (request.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '');
-  if (!sent || !timingSafeEqual(digest(sent), digest(secret))) {
+  const stamp = request.headers.get('x-dnms-timestamp') ?? '';
+  const sent = Buffer.from(request.headers.get('x-dnms-signature') ?? '', 'hex');
+  const age = Math.abs(Date.now() / 1000 - Number(stamp));
+  const expected = createHmac('sha256', key).update(`careers-revalidate:${stamp}`).digest();
+  if (
+    !/^\d{9,11}$/.test(stamp) ||
+    !(age <= MAX_AGE_SECONDS) ||
+    sent.length !== expected.length ||
+    !timingSafeEqual(sent, expected)
+  ) {
     return Response.json({ error: 'Unauthorized' }, { status: 401 });
   }
 

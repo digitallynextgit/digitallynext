@@ -7,7 +7,7 @@
  *
  *   node scripts/generate-careers-fallback.mjs
  *
- * Reads DNMS_CAREERS_API_KEY from the environment (or .env).
+ * Reads DNMS_CAREERS_KEY from the environment (or .env).
  */
 
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -18,15 +18,15 @@ const OUT = resolve('src/data/careersFallback.ts');
 const MODES = ['full-time', 'internship'];
 
 function readKey() {
-  if (process.env.DNMS_CAREERS_API_KEY) return process.env.DNMS_CAREERS_API_KEY;
+  if (process.env.DNMS_CAREERS_KEY) return process.env.DNMS_CAREERS_KEY;
   try {
     const env = readFileSync(resolve('.env'), 'utf8');
-    const match = env.match(/^DNMS_CAREERS_API_KEY\s*=\s*"?([^"\r\n]+)"?/m);
+    const match = env.match(/^DNMS_CAREERS_KEY\s*=\s*"?([^"\r\n]+)"?/m);
     if (match) return match[1];
   } catch {
     /* .env is optional - fall through to the error below */
   }
-  throw new Error('DNMS_CAREERS_API_KEY not found in the environment or .env');
+  throw new Error('DNMS_CAREERS_KEY not found in the environment or .env');
 }
 
 async function fetchMode(mode, apiKey) {

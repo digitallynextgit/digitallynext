@@ -8,9 +8,9 @@ import type { CareersMode } from '@/data/careersDepartments';
  * Server-side writer for the DNMS (HRMS) careers applications API.
  *
  * SECURITY: this endpoint sends no CORS headers at all - a browser call fails by
- * design - and the key it takes can write applicant PII. It is a *different* key
- * from the read key (the read key returns 401 here), so it can be rotated on its
- * own. `server-only` makes a client import fail the build rather than leak it.
+ * design - and DNMS_CAREERS_KEY (the same key the job list uses) can write
+ * applicant PII. `server-only` makes a client import fail the build rather than
+ * leak it.
  */
 
 const APPLICATIONS_ENDPOINT = 'https://dnms.digitallynext.com/api/public/careers/applications';
@@ -112,12 +112,12 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
  * application.
  */
 export async function submitApplication(payload: CareersApplicationPayload): Promise<CareersApplicationResult> {
-  const apiKey = process.env.DNMS_CAREERS_WRITE_API_KEY;
+  const apiKey = process.env.DNMS_CAREERS_KEY;
   if (!apiKey) {
     return {
       stored: false,
-      code: 'MISSING_WRITE_KEY',
-      message: 'DNMS_CAREERS_WRITE_API_KEY is not set (server-only - never NEXT_PUBLIC_*).',
+      code: 'MISSING_KEY',
+      message: 'DNMS_CAREERS_KEY is not set (server-only - never NEXT_PUBLIC_*).',
     };
   }
 
